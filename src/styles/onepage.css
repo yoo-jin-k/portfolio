@@ -16,8 +16,9 @@
     --gutter: 24px;
     --topbar-h: 64px;
 
-    --font-sans: 'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    /* 날짜·라벨 등 작은 글씨도 본문과 같은 Noto Sans KR로 통일합니다. */
+    --font-mono: var(--font-sans);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -600,6 +601,13 @@ section[id], #ongoing { scroll-margin-top: calc(var(--topbar-h) + 16px); }
 
 .details dt { color: var(--text-label); }
 .details dd { color: var(--text-sub); }
+
+/* 프로젝트 이름의 상세 페이지 링크. 투명한 영역을 카드 전체로 넓혀 어디를 눌러도 이동합니다 */
+.ongoing__item, .project-card, .archive__row { position: relative; }
+.detail-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+/* GitHub 같은 바깥 링크는 그대로 눌리도록 위에 둡니다 */
+.ongoing__item .text-link, .project-card .text-link, .archive__row .text-link { position: relative; z-index: 2; }
+.detail-link:hover, .detail-link:focus-visible { color: var(--accent); }
 
 /* ---------- 교육 ---------- */
 .edu-list { border-top: 1px solid var(--line); }

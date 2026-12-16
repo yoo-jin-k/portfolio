@@ -13,6 +13,8 @@ export type ProjectLink = {label: string; url: string};
 // ① 지금 개발하고 있는 프로젝트 (파란 테두리 상자 안에 표시)
 export type OngoingProject = {
     name: string;
+    // 상세 페이지 주소(/projects/<slug>/). 내용은 src/data/projectDetails/에 있습니다.
+    slug: string;
     // 기간, 예) '2026.08 – 현재'
     period: string;
     // 개인 / 팀 등 프로젝트 성격
@@ -34,6 +36,8 @@ export type OngoingProject = {
 // ② 완료한 대표 프로젝트 (이미지가 있는 카드)
 export type FeaturedProject = {
     name: string;
+    // 상세 페이지 주소(/projects/<slug>/). 내용은 src/data/projectDetails/에 있습니다.
+    slug: string;
     period: string;
     type: string;
     summary: string;
@@ -51,6 +55,7 @@ export const ongoingNote = '2026년 현재 개발하고 있는 프로젝트';
 export const ongoingProjects: OngoingProject[] = [
     {
         name: 'MOVRIT',
+        slug: 'movrit',
         period: '2026.08 – 현재',
         type: '개인 · AI 코딩 도구 활용',
         summary: '브랜드가 체험단 캠페인을 열고 참여자가 신청부터 콘텐츠 제출까지 진행하는 플랫폼 + LLM 작성·점검 도우미',
@@ -71,6 +76,7 @@ export const ongoingProjects: OngoingProject[] = [
     },
     {
         name: '루핏 (Rufit)',
+        slug: 'rufit',
         period: '2026.09 – 현재',
         type: '개인 · AI 코딩 도구 활용',
         summary: '운동 루틴·세트·휴식 기록과 저장 복구를 지원하는 운동 기록 앱',
@@ -97,6 +103,7 @@ export const pastNote = '교육 과정과 개인 학습으로 만든 프로젝�
 export const featuredProjects: FeaturedProject[] = [
     {
         name: 'Petner',
+        slug: 'petner',
         period: '2022.10 – 12',
         type: '팀 · KOSTA 과정',
         summary: '위치 기반으로 보호자와 펫시터를 연결하는 매칭 플랫폼',
@@ -104,13 +111,14 @@ export const featuredProjects: FeaturedProject[] = [
         imageAlt: 'Petner 메인 화면',
         details: [
             {label: '기능', value: '위치 기반 시터·반려동물 찾기, 1:1 채팅(WebSocket), 관리자 페이지'},
-            {label: '구현', value: 'Spring Security 암호화, 카카오 로그인, 쿠키·세션 로그인 유지'},
+            {label: '역할', value: '화면 디자인 · DB 설계, 관리자 · 공지 · Q&A · 게시판 댓글 개발'},
         ],
         tags: ['Spring', 'MyBatis', 'Oracle', 'jQuery'],
         github: 'https://github.com/kostapetner/petner',
     },
     {
         name: 'Bean Shop',
+        slug: 'bean-shop',
         period: '2023.03 – 04',
         type: '개인',
         summary: '원두 판매 쇼핑몰. 회원, 상품, 장바구니, 주문, 관리자 기능 전체 구현',
@@ -120,7 +128,7 @@ export const featuredProjects: FeaturedProject[] = [
             {label: '역할', value: '설계 · 백엔드 · 화면 전체'},
             {label: '설계', value: '회원·상품·장바구니·주문·이미지 5개 테이블로 주문 흐름 전체 구성'},
         ],
-        tags: ['Spring', 'Spring Data JPA', 'Oracle', 'Bootstrap'],
+        tags: ['Spring', 'MyBatis', 'Oracle', 'Bootstrap'],
         github: 'https://github.com/yoo-jin-k/BeanShop',
     },
     // {
@@ -142,6 +150,8 @@ export const featuredProjects: FeaturedProject[] = [
 // ③ 그 외 작업 (이미지 없이 이름·설명·링크만 한 줄로 표시)
 export type OtherWorkItem = {
     name: string;
+    // 상세 페이지 주소(/projects/<slug>/). 내용은 src/data/projectDetails/에 있습니다.
+    slug: string;
     // 프로젝트 성격과 주요 기술, 예) '개인 · Spring · MyBatis'
     type: string;
     summary: string;
@@ -154,27 +164,24 @@ export const otherWork: {label: string; items: OtherWorkItem[]} = {
     items: [
         {
             name: 'Basic Blog',
+            slug: 'basic-blog',
             type: '개인 · Spring · MyBatis',
             summary: '카테고리·게시글 관리와 블로그 주인 권한 확인이 있는 개인 블로그',
             links: [{label: 'GitHub', url: 'https://github.com/yoo-jin-k/basicBlog'}],
         },
         {
             name: 'NERDY 리뉴얼',
+            slug: 'nerdy',
             type: '퍼블리싱 · jQuery',
             summary: '모바일 우선으로 다시 설계한 쇼핑몰 반응형 퍼블리싱',
-            links: [
-                {label: 'GitHub', url: 'https://github.com/yoo-jin-k/NERDY.githun.io'},
-                {label: '사이트', url: 'https://yoo-jin-k.github.io/NERDY.githun.io/'},
-            ],
+            links: [{label: 'GitHub', url: 'https://github.com/yoo-jin-k/NERDY.githun.io'}],
         },
         {
             name: 'MOONGKLE 리뉴얼',
+            slug: 'moongkle',
             type: '퍼블리싱 · SCSS',
             summary: '복잡한 메뉴를 정리하고 SCSS로 구조화한 쇼핑몰 반응형 퍼블리싱',
-            links: [
-                {label: 'GitHub', url: 'https://github.com/yoo-jin-k/moongkle.github.io'},
-                {label: '사이트', url: 'https://yoo-jin-k.github.io/moongkle.github.io/'},
-            ],
+            links: [{label: 'GitHub', url: 'https://github.com/yoo-jin-k/moongkle.github.io'}],
         },
     ],
 };

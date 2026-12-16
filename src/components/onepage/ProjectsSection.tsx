@@ -1,6 +1,12 @@
 import React from 'react';
-import {featuredProjects, ongoingNote, ongoingProjects, otherWork, pastNote} from '../../data/projects';
+import {featuredProjects, ongoingNote, ongoingProjects, pastNote} from '../../data/projects';
+import {projectPath} from '../../data/projectDetails';
 import {ExternalLink, SectionHeader, TagList} from './common';
+
+// 프로젝트 이름에 거는 상세 페이지 링크. CSS로 카드 전체가 눌리도록 영역을 넓힙니다.
+const DetailLink = ({slug, children}: {slug: string; children: string}) => (
+    <a href={projectPath(slug)} className="detail-link">{children}<span className="sr-only"> 자세히 보기</span></a>
+);
 
 // 프로젝트 섹션
 // ① 진행 중(파란 테두리 상자) → ② 완료한 대표 프로젝트(이미지 카드) → ③ 그 외 작업(한 줄 목록)
@@ -23,7 +29,7 @@ const ProjectsSection = () => (
                             <p className="mono-date mono-date--sub">{p.type}</p>
                         </div>
                         <div className="card__body">
-                            <h3 className="card__title">{p.name}</h3>
+                            <h3 className="card__title"><DetailLink slug={p.slug}>{p.name}</DetailLink></h3>
                             <p className="card__desc">{p.summary}</p>
                             <ul className="bullets">
                                 {p.points.map((pt) => <li key={pt}>{pt}</li>)}
@@ -63,7 +69,7 @@ const ProjectsSection = () => (
                         </div>
                         <div className="project-card__body">
                             <div className="project-card__head">
-                                <h3 className="card__title">{p.name}</h3>
+                                <h3 className="card__title"><DetailLink slug={p.slug}>{p.name}</DetailLink></h3>
                                 <p className="mono-date">{p.type} · {p.period}</p>
                             </div>
                             <p className="card__desc">{p.summary}</p>
@@ -82,7 +88,8 @@ const ProjectsSection = () => (
                 ))}
             </div>
 
-            {/* ③ 그 외 작업: 이미지 없이 이름·설명·링크만 한 줄씩 */}
+            {/* ③ 그 외 작업: 이미지 없이 이름·설명·링크만 한 줄씩
+                지금은 메인에서 숨겨 둠. 다시 보이려면 아래 주석을 풀고 import에 otherWork를 되돌립니다.
             <div className="archive archive--compact">
                 <p className="archive__head">
                     <span className="archive__badge">{otherWork.label}</span>
@@ -92,7 +99,7 @@ const ProjectsSection = () => (
                         <li key={item.name} className="archive__row">
                             <div>
                                 <h3 className="card__title card__title--sm">
-                                    {item.name}<span className="card__meta card__meta--inline">{item.type}</span>
+                                    <DetailLink slug={item.slug}>{item.name}</DetailLink><span className="card__meta card__meta--inline">{item.type}</span>
                                 </h3>
                                 <p className="card__desc">{item.summary}</p>
                             </div>
@@ -107,6 +114,7 @@ const ProjectsSection = () => (
                     ))}
                 </ul>
             </div>
+            */}
         </div>
     </section>
 );

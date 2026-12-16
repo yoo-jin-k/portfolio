@@ -1,0 +1,231 @@
+/* 프로젝트 상세 페이지 전용 스타일. 색·글꼴·간격은 onepage.css의 변수를 그대로 씁니다. */
+.pd { padding-bottom: 72px; }
+.pd p, .pd dd { text-wrap: pretty; }
+.pd h1, .pd h2, .pd h3 { text-wrap: balance; }
+
+/* ---------- 첫 화면 ---------- */
+.pd-hero { padding-top: 64px; }
+
+.pd-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: 48px;
+}
+
+.pd-hero__grid--phone { grid-template-columns: minmax(0, 1fr) 280px; padding-right: 10%; }
+
+.pd-hero__label { font-size: 14px; font-weight: 600; color: var(--accent); }
+
+.pd-hero__name {
+    margin-top: 8px;
+    font-size: clamp(36px, 5vw, 52px);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.pd-hero__tagline {
+    margin-top: 12px;
+    font-size: clamp(19px, 2.2vw, 23px);
+    line-height: 1.45;
+    font-weight: 600;
+}
+
+.pd-hero__lead { margin-top: 16px; max-width: 60ch; color: var(--text-sub); }
+
+.pd-facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px 32px;
+    margin-top: 48px;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.pd-facts dt, .pd-status dt, .pd-stack dt { font-size: 14px; color: var(--text-label); }
+.pd-facts dd { margin-top: 4px; font-weight: 600; }
+
+/* ---------- 이미지 ---------- */
+.pd-media { margin: 0; min-width: 0; }
+
+.pd-media__frame {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+}
+
+.pd-media img { width: 100%; height: auto; }
+.pd-media--phone { width: 100%; max-width: 280px; margin: 0 auto; }
+.pd-media--phone .pd-media__frame { border-radius: 28px; }
+.pd-media figcaption { margin-top: 10px; font-size: 14px; color: var(--text-label); }
+
+.pd-media__toggle {
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--text-label);
+    font: inherit;
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.pd-media__toggle:hover { color: var(--accent); }
+
+/* ---------- 개요 ---------- */
+.pd-status, .pd-stack { display: grid; padding: 8px 28px; }
+
+.pd-status > div, .pd-stack > div {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 4px 24px;
+    padding: 18px 0;
+}
+
+.pd-status > div + div, .pd-stack > div + div { border-top: 1px solid var(--line); }
+.pd-status dd { max-width: 68ch; }
+
+/* ---------- 문제와 해결 방향 ---------- */
+.pd-why { margin-top: 72px; padding: 64px 0; background: var(--dark); color: #fff; }
+
+.pd-why__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 72px;
+}
+
+.pd-why__label { font-size: 22px; line-height: 1.4; }
+.pd-why__list { display: grid; gap: 24px; margin-top: 24px; }
+.pd-why__list li { padding-top: 18px; border-top: 1px solid #3A404A; }
+.pd-why__list strong { font-size: 17px; }
+.pd-why__list p { margin-top: 4px; font-size: 15px; color: #C9CDD4; }
+
+/* ---------- 주요 기능 ---------- */
+.pd-features--wide { display: grid; gap: 56px; }
+
+.pd-features--wide .pd-feature:not(.pd-feature--text) {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: center;
+    gap: 40px;
+}
+
+.pd-features--phone {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 48px 32px;
+}
+
+.pd-features--text {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 32px 40px;
+}
+
+.pd-features--text .pd-feature { padding-top: 18px; border-top: 1px solid var(--line); }
+.pd-features--phone .pd-feature > div { max-width: 280px; margin: 12px auto 0; }
+.pd-feature__title { font-size: 19px; line-height: 1.45; }
+
+/* ---------- 구현 ---------- */
+.pd-metrics { margin-bottom: 32px; }
+.pd-metrics__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.pd-metrics__list > div { display: flex; flex-direction: column; }
+.pd-metrics__list dt { font-size: 15px; color: var(--text-label); }
+.pd-metrics__list dd { font-size: 30px; line-height: 1.3; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pd-metrics > p { margin-top: 12px; font-size: 14px; color: var(--text-label); }
+
+.pd-decision {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 16px 40px;
+    padding: 32px 28px;
+}
+
+.pd-decision + .pd-decision { border-top: 1px solid var(--line); }
+.pd-decision__title { font-size: 18px; line-height: 1.5; }
+.pd-decision__body { min-width: 0; }
+.pd-decision__rows { display: grid; gap: 12px; }
+.pd-decision__rows > div { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; }
+.pd-decision__rows dt { font-weight: 600; color: var(--accent); }
+.pd-decision__rows dd { color: var(--text-sub); }
+
+.pd-code { margin-top: 20px; overflow: hidden; border-radius: 8px; background: var(--dark); color: #E7E9ED; }
+
+.pd-code p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding: 12px 18px;
+    border-bottom: 1px solid #3A404A;
+    font-size: 13px;
+    color: #C9CDD4;
+}
+
+.pd-code a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.pd-code pre { margin: 0; padding: 16px 18px; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.7; }
+.pd-code pre:focus-visible { outline-color: #fff; outline-offset: -3px; }
+
+.pd-block { margin-top: 48px; }
+.pd-block__title { margin-bottom: 18px; font-size: 19px; }
+
+.pd-flow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; }
+.pd-flow li { position: relative; padding-top: 22px; border-top: 2px solid var(--line); }
+
+.pd-flow li::before {
+    content: '';
+    position: absolute;
+    top: -7px;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--bg);
+}
+
+.pd-flow li:last-child::before { background: var(--accent); }
+.pd-flow strong, .pd-flow span { display: block; }
+.pd-flow span { margin-top: 2px; font-size: 14px; color: var(--text-sub); }
+
+.pd-diagram .pd-media { max-width: fit-content; margin-bottom: 12px; }
+.pd-diagram .pd-media img { width: auto; max-height: 760px; }
+
+.pd-stack dt { padding-top: 4px; }
+.pd-stack .tag-list { margin-top: 0; }
+.pd-learned { max-width: 68ch; color: var(--text-sub); }
+
+/* ---------- 이전·다음 ---------- */
+.pd-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 72px; }
+.pd-pager a { padding: 20px 24px; transition: border-color .15s; }
+.pd-pager a:hover { border-color: var(--accent); }
+.pd-pager span { display: block; font-size: 14px; color: var(--text-label); }
+.pd-pager strong { display: block; margin-top: 2px; font-size: 18px; }
+.pd-pager__next { grid-column: 2; text-align: right; }
+
+@media (max-width: 860px) {
+    .pd-hero { padding-top: 40px; }
+    .pd-hero__grid, .pd-hero__grid--phone { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-right: var(--gutter); }
+    .pd-facts, .pd-metrics__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pd-why { margin-top: 56px; padding: 48px 0; }
+    .pd-why__grid, .pd-decision { grid-template-columns: minmax(0, 1fr); }
+    .pd-features--wide .pd-feature:not(.pd-feature--text) { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .pd-flow { grid-auto-flow: row; gap: 0; border-left: 2px solid var(--line); margin-left: 6px; }
+    .pd-flow li { padding: 0 0 22px 22px; border-top: 0; }
+    .pd-flow li:last-child { padding-bottom: 0; }
+    .pd-flow li::before { top: 7px; left: -7px; }
+}
+
+@media (max-width: 560px) {
+    .pd-status, .pd-stack { padding: 4px 20px; }
+    .pd-status > div, .pd-stack > div { grid-template-columns: minmax(0, 1fr); }
+    .pd-decision { padding: 24px 20px; }
+    .pd-hero .btn { flex: 1 1 auto; }
+    .pd-pager strong { font-size: 16px; }
+    .pd-pager a { padding: 16px; }
+}
