@@ -4,7 +4,6 @@
 export const profile = {
     name: '김유진',
     label: 'BACKEND DEVELOPER · 개발 경력 4년 5개월',
-    title: '김유진',
     subtitle: '화면과 서버를 함께 이해하는 백엔드 개발자',
     intro:
         '웹 퍼블리싱과 React·React Native 개발을 거쳐 Java/Spring 백엔드와 데이터 마이그레이션까지 경험을 넓혀 왔습니다. ' +
@@ -17,8 +16,8 @@ export const profile = {
     nowBadge: '지금은 체험단 캠페인 플랫폼 MOVRIT과 운동 기록 앱 루핏을 개발하고 있어요',
     // 첫 화면 아래 네 칸짜리 요약표
     summary: [
-        {label: '경력', value: '총 4년 5개월 (Java 백엔드 약 2년 8개월)'},
-        {label: '주력 기술', value: 'Java · Spring Boot · MyBatis · JPA'},
+        {label: '경력', value: '총 4년 5개월'},
+        {label: '주력 기술', value: 'Java · Spring Boot · JPA'},
         {label: '도메인', value: '원가 · 결재 · 자금 · 연차'},
         {label: '최근 업무', value: '사내 업무 포털 기능 확장'},
     ],

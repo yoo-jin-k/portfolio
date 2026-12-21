@@ -1,24 +1,18 @@
+// 메인 페이지 상단 바: 섹션 이동 메뉴와 이력서 PDF 버튼. 메뉴 항목은 src/data/profile.ts의 navItems에서 고칩니다.
 import React from 'react';
-import {navItems, profile} from '../../data/profile';
+import {navItems} from '../../data/profile';
+import SiteHeader from '../shared/SiteHeader';
+import {ResumeLink} from '../shared/ui';
+
+const links = navItems.map((item) => ({href: `#${item.id}`, label: item.label}));
 
 const TopBar = () => (
-    <header className="topbar">
-        <div className="container topbar__inner">
-            <a href="#top" className="topbar__name">{profile.name}</a>
-            <nav className="topbar__nav" aria-label="섹션 이동">
-                <ul>
-                    {navItems.map((item) => (
-                        <li key={item.id}>
-                            <a href={`#${item.id}`}>{item.label}</a>
-                        </li>
-                    ))}
-                </ul>
-                <a href={profile.resumePdf} className="btn btn--primary btn--sm" download={profile.resumeFileName}>
-                    이력서 PDF
-                </a>
-            </nav>
-        </div>
-    </header>
+    <SiteHeader
+        homeHref="#top"
+        navLabel="섹션 이동"
+        links={links}
+        action={<ResumeLink className="btn btn--primary btn--sm">이력서 PDF</ResumeLink>}
+    />
 );
 
 export default TopBar;

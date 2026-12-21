@@ -1,8 +1,10 @@
 [
-  {"slug": "movrit", "title": "MOVRIT", "description": "체험단 캠페인 운영 플랫폼과 LLM 작성·점검 도우미. 동시성 제어, LLM 비용 통제, 비공개 파일 분리 과정을 정리했습니다."},
+  {"slug": "banjang", "title": "반장 (Banjang)", "description": "여러 AI 코딩 에이전트의 작업을 테스트와 승인으로 관리하는 로컬 오케스트레이션 엔진. 명령 결과 분류와 원본 보호 설계를 정리했습니다."},
+  {"slug": "formcheck", "title": "폼체크 (FormCheck)", "description": "스마트폰 카메라로 스쿼트 자세 변화를 음성으로 알려 주는 운동 코칭 앱. 걷기 오집계 해결과 기기 안 분석 구조를 정리했습니다."},
   {"slug": "rufit", "title": "루핏 (Rufit)", "description": "헬스장에서 한 손으로 빠르게 남기는 운동 기록 앱. 토큰 회전, 오프라인 기록 중복 방지, 동시 수정 충돌 처리를 정리했습니다."},
-  {"slug": "petner", "title": "Petner", "description": "위치 기반으로 보호자와 펫시터를 연결하는 매칭 플랫폼. 5명이 함께 만든 팀 프로젝트입니다."},
+  {"slug": "movrit", "title": "MOVRIT", "description": "체험단 캠페인 운영 플랫폼과 LLM 작성·점검 도우미. 동시성 제어, LLM 비용 통제, 비공개 파일 분리 과정을 정리했습니다."},
   {"slug": "bean-shop", "title": "Bean Shop", "description": "회원, 상품, 장바구니, 주문, 관리자 기능을 혼자 구현한 원두 판매 쇼핑몰입니다."},
+  {"slug": "petner", "title": "Petner", "description": "위치 기반으로 보호자와 펫시터를 연결하는 매칭 플랫폼. 5명이 함께 만든 팀 프로젝트입니다."},
   {"slug": "basic-blog", "title": "Basic Blog", "description": "카테고리와 게시글을 관리하는 개인 블로그. Spring과 MyBatis로 만든 개인 프로젝트입니다."},
   {"slug": "nerdy", "title": "NERDY 리뉴얼", "description": "모바일을 먼저 생각해 다시 설계한 쇼핑몰 반응형 퍼블리싱 작업입니다."},
   {"slug": "moongkle", "title": "MOONGKLE 리뉴얼", "description": "복잡한 메뉴를 정리하고 SCSS로 구조화한 쇼핑몰 반응형 퍼블리싱 작업입니다."}

@@ -6,10 +6,11 @@ import ProjectsSection from './components/onepage/ProjectsSection';
 import SkillsSection from './components/onepage/SkillsSection';
 import EducationSection from './components/onepage/EducationSection';
 import ContactSection from './components/onepage/ContactSection';
-import useScrollToHash from './components/useScrollToHash';
+import useScrollToHash from './components/shared/useScrollToHash';
 
-// 한 페이지 스크롤 구성. 섹션 순서를 바꾸려면 여기서 순서만 바꾸면 됩니다.
+// 메인 원페이지. 섹션 순서를 바꾸려면 여기서 순서만 바꾸면 됩니다.
 function App() {
+    // 상세 페이지의 '프로젝트 목록'(/#projects)으로 돌아왔을 때 해당 섹션으로 이동합니다.
     useScrollToHash();
     return (
         <>

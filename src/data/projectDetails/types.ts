@@ -40,7 +40,8 @@ export type ProjectDetail = {
     // 기간·역할·형태 같은 요약표
     facts: {label: string; value: string}[];
     links: {label: string; url: string}[];
-    hero: DetailMedia;
+    // 대표 이미지가 준비되기 전에도 프로젝트 소개를 표시할 수 있도록 합니다.
+    hero?: DetailMedia;
     // 진행 상태, 맡은 일, 알려 둘 점
     status: {label: string; value: string}[];
     problems: TitledText[];

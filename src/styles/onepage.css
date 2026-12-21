@@ -106,10 +106,10 @@ section[id], #ongoing { scroll-margin-top: calc(var(--topbar-h) + 16px); }
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    transition: border-color .15s, background-color .15s;
+    transition: border-color .15s, background-color .15s, color .15s;
 }
 
-.btn:hover { border-color: var(--text-label); }
+.btn:hover { background-color: var(--accent); color: #fff; border-color: var(--accent); }
 
 .btn--primary {
     background: var(--accent);
@@ -122,7 +122,7 @@ section[id], #ongoing { scroll-margin-top: calc(var(--topbar-h) + 16px); }
 .btn--sm { min-height: 36px; padding: 0 14px; font-size: 14px; }
 
 .btn--light { background: #fff; border-color: #fff; color: var(--text); }
-.btn--light:hover { background: var(--bg); border-color: var(--bg); }
+.btn--light:hover { background: var(--bg); border-color: var(--bg); color: var(--text); }
 
 .btn--ghost-dark { background: transparent; border-color: #4A505B; color: #fff; }
 .btn--ghost-dark:hover { border-color: #fff; }
@@ -282,9 +282,12 @@ section[id], #ongoing { scroll-margin-top: calc(var(--topbar-h) + 16px); }
     background: var(--accent);
 }
 
+/* 요약표: 넓은 화면에서는 항목 수와 상관없이 한 줄, 중간 너비에서는 두 칸씩, 좁은 화면에서는 한 칸씩.
+   (auto-fit으로 두면 화면 너비에 따라 3+1처럼 마지막 칸만 혼자 남는 줄이 생깁니다) */
 .summary {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     margin-top: 40px;
     background: var(--card);
     border: 1px solid var(--line);
@@ -304,6 +307,16 @@ section[id], #ongoing { scroll-margin-top: calc(var(--topbar-h) + 16px); }
     margin-top: 6px;
     font-weight: 700;
     font-size: 16px;
+}
+
+@media (max-width: 1000px) {
+    .summary { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* 항목 수가 홀수면 마지막 칸이 한 줄을 다 쓰게 해서 빈칸이 생기지 않게 합니다 */
+    .summary__cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+@media (max-width: 480px) {
+    .summary { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- 섹션 공통 ---------- */
@@ -373,7 +386,7 @@ section[id], #ongoing { scroll-margin-top: calc(var(--topbar-h) + 16px); }
     gap: 12px 24px;
 }
 
-.card__foot .archive__links { margin-top: 16px; }
+.card__foot .card-actions { margin-top: 16px; }
 
 /* 링크 대신 보여 주는 안내 문구 (예: 비공개 저장소) */
 .link-note {
@@ -508,12 +521,6 @@ section[id], #ongoing { scroll-margin-top: calc(var(--topbar-h) + 16px); }
 
 .archive__row + .archive__row { border-top: 1px solid var(--line); }
 
-.archive__links {
-    display: flex;
-    gap: 16px;
-    font-size: 14px;
-}
-
 /* ---------- 진행 중 프로젝트 ---------- */
 .ongoing {
     background: var(--card);
@@ -584,7 +591,6 @@ section[id], #ongoing { scroll-margin-top: calc(var(--topbar-h) + 16px); }
     gap: 2px 12px;
 }
 
-.project-card .text-link { margin-top: auto; padding-top: 16px; }
 
 .details {
     display: grid;
@@ -602,12 +608,39 @@ section[id], #ongoing { scroll-margin-top: calc(var(--topbar-h) + 16px); }
 .details dt { color: var(--text-label); }
 .details dd { color: var(--text-sub); }
 
-/* 프로젝트 이름의 상세 페이지 링크. 투명한 영역을 카드 전체로 넓혀 어디를 눌러도 이동합니다 */
+/* ---------- 프로젝트 카드 전체를 누르는 링크 ---------- */
+/* 프로젝트 이름의 상세 페이지 링크가 투명한 영역(::after)을 카드 전체로 넓혀서, 카드 어디를 눌러도 이동합니다 */
 .ongoing__item, .project-card, .archive__row { position: relative; }
 .detail-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
-/* GitHub 같은 바깥 링크는 그대로 눌리도록 위에 둡니다 */
-.ongoing__item .text-link, .project-card .text-link, .archive__row .text-link { position: relative; z-index: 2; }
-.detail-link:hover, .detail-link:focus-visible { color: var(--accent); }
+/* 공개 시연·GitHub 같은 바깥 링크 버튼은 투명한 영역 위에 두어 그대로 눌리게 합니다 */
+.ongoing__item .btn, .project-card .btn, .archive__row .btn { position: relative; z-index: 2; }
+
+/* 마우스를 올리면 카드가 살짝 떠오르고 이름이 포인트색으로 바뀝니다 */
+.project-card, .ongoing__item, .archive__row {
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background-color .2s ease;
+}
+.project-card:hover {
+    transform: translateY(-3px);
+    border-color: #C9D2F2;
+    box-shadow: 0 10px 24px rgba(20, 23, 28, .08);
+}
+/* 진행 중 상자 안의 항목은 상자 테두리가 있어 띄우지 않고 배경만 옅게 칠합니다 */
+.ongoing__item:hover, .archive__row:hover { background: #F8F9FE; }
+.project-card:hover .detail-link, .ongoing__item:hover .detail-link, .archive__row:hover .detail-link,
+.detail-link:focus-visible { color: var(--accent); }
+/* 키보드로 이름 링크에 머물면 카드 전체에 포커스 테두리를 보여 줍니다 */
+.project-card:has(.detail-link:focus-visible), .ongoing__item:has(.detail-link:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card:hover { transform: none; }
+}
+
+/* 카드 아래 링크 버튼 묶음 */
+.card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.project-card .card-actions { margin-top: auto; padding-top: 18px; }
 
 /* ---------- 교육 ---------- */
 .edu-list { border-top: 1px solid var(--line); }

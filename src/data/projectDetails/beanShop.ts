@@ -2,7 +2,7 @@ import {ProjectDetail} from './types';
 import main from '../../assets/projects/bean-shop/main.webp';
 import erd from '../../assets/projects/bean-shop/erd.webp';
 
-// 근거: yoo-jin-k/BeanShop 저장소 코드와 README. 데이터 접근은 MyBatis 매퍼로 구현되어 있습니다.
+// 근거: yoo-jin-k/BeanShop 저장소 README와 코드(Controller, Service, MyBatis 매퍼). 데이터 접근은 MyBatis 매퍼로 구현되어 있습니다.
 export const beanShop: ProjectDetail = {
     slug: 'bean-shop',
     name: 'Bean Shop',
@@ -32,11 +32,11 @@ export const beanShop: ProjectDetail = {
         {title: '관리 기능 분리', text: '회원·상품·주문 관리를 별도 패키지와 화면으로 나눴습니다.'},
     ],
     features: [
-        {title: '회원', points: ['회원가입', '로그인과 로그아웃', '마이페이지']},
-        {title: '상품', points: ['상품 목록과 상세 화면', '최근 본 상품을 세션에 보관', '상품 공유하기']},
+        {title: '회원', points: ['회원가입과 아이디 중복 확인', '로그인과 로그아웃, 세션으로 로그인 상태 유지', '마이페이지에서 연락처, 이메일, 주소 등 항목별 정보 수정']},
+        {title: '상품', points: ['상품 목록과 상세 화면', '검색어 입력 중 상품명 자동 완성과 검색 결과 목록', '최근 본 상품을 세션에 최대 4개까지 중복 없이 보관', '상품 공유하기']},
         {title: '장바구니', points: ['상품 담기와 중복 확인', '수량 변경과 삭제', '장바구니 상품 주문']},
-        {title: '주문', points: ['상품 주문과 배송 정보 입력', '주문 내역 조회', '주문 취소']},
-        {title: '관리자', points: ['회원 조회와 관리', '주문 내역 조회', '상품 등록과 수정']},
+        {title: '주문', points: ['상품 하나를 바로 주문하거나 장바구니 상품을 수량대로 한 번에 주문', '받는 사람, 배송지, 결제 수단 입력', '기간별 주문 내역 조회와 주문 취소']},
+        {title: '관리자', points: ['기간 조건과 페이지 나눔으로 상품, 주문 목록 조회', '주문별 배송 상태 변경', '상품 등록과 항목별 정보, 이미지 수정', '회원 조회와 관리']},
     ],
     decisionsTitle: '구현하면서 신경 쓴 부분',
     decisions: [
@@ -64,9 +64,42 @@ where g.goods_id = d.goods_id
             },
         },
         {
+            title: '로그인 전에 누른 주문을 이어서 진행',
+            problem: '로그인하지 않은 상태에서 바로 주문을 누르면, 로그인 화면을 거치는 동안 고른 상품과 수량을 잃을 수 있습니다.',
+            solution: '주문 정보와 돌아갈 주소를 세션에 저장한 뒤 로그인 화면으로 보냅니다. 로그인이 끝나면 저장한 주소로 forward해 같은 주문서를 이어서 보여 줍니다.',
+            code: {
+                label: 'OrderControllerImpl.java',
+                url: 'https://github.com/yoo-jin-k/BeanShop/blob/main/src/main/java/com/beanshop/order/controller/OrderControllerImpl.java',
+                body: `if (isLogOn == null || isLogOn == false) {     // 비로그인
+  session.setAttribute("orderInfo", _orderVO);
+  session.setAttribute("action", "/order/orderEachGoods.do");
+  return new ModelAndView("redirect:/member/loginForm.do");
+}
+
+// 로그인 성공 후 (MemberControllerImpl)
+if (action != null && action.equals("/order/orderEachGoods.do"))
+  mav.setViewName("forward:" + action);    // 주문서로 복귀`,
+            },
+        },
+        {
             title: '주문이 끝난 상품은 장바구니에서 정리',
             problem: '주문한 상품이 장바구니에 남아 있으면 다시 주문할 수 있습니다.',
-            solution: '주문을 저장한 뒤 주문한 상품을 장바구니에서 지우는 과정을 하나의 서비스 메서드로 묶었습니다.',
+            solution: '@Transactional이 붙은 주문 서비스 메서드 안에서 주문 저장과 장바구니 삭제를 함께 처리해, 중간에 실패하면 둘 다 되돌립니다.',
+        },
+        {
+            title: '상품 이미지는 상품 저장 뒤에 옮기기',
+            problem: '상품 정보 저장이 실패했는데 업로드한 이미지만 남으면, 어떤 상품에도 연결되지 않은 파일이 쌓입니다.',
+            solution: '이미지를 먼저 임시 폴더에 올리고, 상품을 DB에 저장해 상품 번호가 생긴 뒤 상품 번호 폴더로 옮깁니다. 저장 중 오류가 나면 임시 파일을 지웁니다.',
+        },
+        {
+            title: '로그인 없이 쓰는 최근 본 상품',
+            problem: '상세 화면을 오가다 보면 방금 본 상품을 다시 찾기 어렵습니다.',
+            solution: '상세 화면을 열 때 세션의 목록에 같은 상품 번호가 있는지 확인하고, 없을 때만 최대 4개까지 추가합니다. 로그인하지 않아도 쓸 수 있도록 DB가 아닌 세션에 보관했습니다.',
+        },
+        {
+            title: '요청 주소로 화면 이름 정하기',
+            problem: '컨트롤러마다 보여 줄 JSP 이름을 직접 적으면 주소와 화면 이름이 어긋나기 쉽습니다.',
+            solution: '인터셉터가 요청 주소에서 확장자를 뺀 경로를 화면 이름으로 만들어 넘기고, Apache Tiles가 공통 레이아웃에 끼워 보여 줍니다.',
         },
     ],
     flow: {
@@ -74,8 +107,8 @@ where g.goods_id = d.goods_id
         steps: [
             {title: '상품 선택', text: '목록과 상세에서 고릅니다'},
             {title: '장바구니', text: '중복을 확인하고 담습니다'},
-            {title: '주문', text: '배송과 결제 정보를 입력합니다'},
-            {title: '주문 조회', text: '내역을 확인하거나 취소합니다'},
+            {title: '주문', text: '로그인을 확인하고 배송과 결제 정보를 입력합니다'},
+            {title: '주문 조회', text: '기간별 내역을 확인하거나 취소합니다'},
         ],
     },
     diagram: {src: erd, alt: 'Bean Shop ERD. 회원, 주문, 상품, 장바구니, 상품 이미지 테이블의 관계', caption: 'Bean Shop ERD (테이블 5개)', width: 626, height: 679},

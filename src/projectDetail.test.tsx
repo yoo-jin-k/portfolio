@@ -4,15 +4,14 @@ import App from './App';
 import ProjectDetailPage from './components/project/ProjectDetailPage';
 import {findProjectByPath, projectDetails, projectPath} from './data/projectDetails';
 import pages from './data/projectDetails/pages.json';
-import {featuredProjects, ongoingProjects} from './data/projects';
+import {mainProjectSlugs} from './data/projects';
 
 test('메인에 보이는 모든 프로젝트가 상세 페이지로 이어진다', () => {
     render(<App/>);
     const hrefs = Array.from(document.querySelectorAll('#projects .detail-link')).map((a) => a.getAttribute('href'));
     // '그 외 작업' 목록은 메인에서 숨겨 두었으므로 진행 중·완료 카드만 확인합니다.
-    const shown = [...ongoingProjects, ...featuredProjects];
-    expect(hrefs).toEqual(shown.map((p) => projectPath(p.slug)));
-    shown.forEach((p) => expect(projectDetails.some((d) => d.slug === p.slug)).toBe(true));
+    expect(hrefs).toEqual(mainProjectSlugs.map(projectPath));
+    mainProjectSlugs.forEach((slug) => expect(projectDetails.some((d) => d.slug === slug)).toBe(true));
 });
 
 test('배포용 HTML 목록과 상세 데이터의 slug가 같다', () => {
@@ -36,8 +35,31 @@ test.each(projectDetails.map((p) => [p.slug, p] as const))('%s 상세 페이지�
     expect(within(nav).getByRole('link', {name: '프로젝트 목록'})).toHaveAttribute('href', '/#projects');
 });
 
+test('GitBook 문서 링크가 진행 중 프로젝트 상세 페이지에 있다', () => {
+    ['movrit', 'rufit', 'formcheck', 'banjang'].forEach((slug) => {
+        const project = findProjectByPath(`/projects/${slug}/`)!;
+        const {unmount} = render(<ProjectDetailPage project={project}/>);
+        expect(screen.getByRole('link', {name: 'GitBook 문서'}))
+            .toHaveAttribute('href', `https://dbwls-0811.gitbook.io/${slug}/`);
+        unmount();
+    });
+});
+
+test('폼체크는 대표 이미지 없이 첫 화면을 한 열로 표시한다', () => {
+    expect(mainProjectSlugs.slice(0, 4)).toEqual(['banjang', 'formcheck', 'rufit', 'movrit']);
+    const project = findProjectByPath('/projects/formcheck/')!;
+    const {container} = render(<ProjectDetailPage project={project}/>);
+    expect(screen.getByRole('heading', {level: 1, name: '폼체크 (FormCheck)'})).toBeInTheDocument();
+    const hero = container.querySelector('.pd-hero__grid');
+    expect(hero).toHaveClass('pd-hero__grid--text');
+    expect(hero).toHaveTextContent('혼자 운동하는 초보자를 위한 스쿼트 자세 코칭 앱');
+    expect(hero?.querySelector('img, video')).toBeNull();
+    expect(screen.getByRole('heading', {name: '실시간 깊이 안내'})).toBeInTheDocument();
+});
+
 test('움직이는 화면을 멈추고 다시 재생할 수 있다', () => {
-    render(<ProjectDetailPage project={projectDetails[0]}/>);
+    const project = projectDetails.find((p) => p.slug === 'movrit')!;
+    render(<ProjectDetailPage project={project}/>);
     const stop = screen.getAllByText('영상 멈추기');
     fireEvent.click(stop[0]);
     expect(screen.getAllByText('영상 멈추기')).toHaveLength(stop.length - 1);
@@ -46,7 +68,7 @@ test('움직이는 화면을 멈추고 다시 재생할 수 있다', () => {
 });
 
 test('이전·다음 이동은 메인에 보이는 프로젝트 사이에서만 한다', () => {
-    const shown = [...ongoingProjects, ...featuredProjects].map((p) => p.slug);
+    const shown = mainProjectSlugs;
     const pagerHrefs = (slug: string) => {
         const {unmount} = render(<ProjectDetailPage project={projectDetails.find((p) => p.slug === slug)!}/>);
         const pager = screen.queryByRole('navigation', {name: '다른 프로젝트'});

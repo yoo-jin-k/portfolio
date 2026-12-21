@@ -11,7 +11,7 @@ import adminPoster from '../../assets/projects/movrit/admin-poster.webp';
 import ai from '../../assets/projects/movrit/ai.webp';
 import aiPoster from '../../assets/projects/movrit/ai-poster.webp';
 
-// 근거: movrit-backend README (2026-11-19 기준)
+// 근거: movrit-backend README (2026-11-19 기준), movrit_docs GitBook (flow, states, design, media, data, assistance, inquiry)
 export const movrit: ProjectDetail = {
     slug: 'movrit',
     name: 'MOVRIT',
@@ -30,6 +30,7 @@ export const movrit: ProjectDetail = {
         {label: '공개 시연 보기', url: 'https://movrit.yjinee.com'},
         {label: 'GitHub 백엔드', url: 'https://github.com/yoo-jin-k/movrit-backend'},
         {label: 'GitHub 프론트', url: 'https://github.com/yoo-jin-k/movrit-frontend'},
+        {label: 'GitBook 문서', url: 'https://dbwls-0811.gitbook.io/movrit/'},
     ],
     hero: {src: home, alt: 'MOVRIT 첫 화면. 모집 중인 캠페인과 배송·방문 체험 분류가 보입니다', width: 1440, height: 900},
     status: [
@@ -51,37 +52,37 @@ export const movrit: ProjectDetail = {
     features: [
         {
             title: '캠페인 찾기와 신청',
-            points: ['카테고리·지역·채널 필터와 마감 임박·인기·선정 확률 정렬', '캠페인별 질문과 필수 동의, 배송지 입력', '방문형 선착순 캠페인은 신청과 동시에 선정'],
+            points: ['카테고리·지역·채널 필터와 마감 임박·인기·선정 확률 정렬', '상세 화면에서 신청 자격을 확인하고 캠페인별 질문과 필수 동의, 배송지 입력', '방문형 선착순 캠페인은 신청과 동시에 선정, 정원이 차면 신청을 막음'],
             media: {src: apply, poster: applyPoster, alt: '캠페인 목록에서 캠페인을 골라 신청서를 쓰는 화면', width: 960, height: 600},
         },
         {
             title: '내 캠페인과 실시간 채팅',
-            points: ['일정, 송장번호, 방문 예약, 콘텐츠 제출을 한 화면에서 처리', '브랜드와 1:1 채팅, 읽음·입력 중 표시', '신청 철회, 참여 취소, 기간 연장 요청'],
+            points: ['일정, 송장번호, 방문 예약, 증빙과 콘텐츠 링크 제출을 한 화면에서 처리', '수정 요청을 받으면 같은 신청에 수정본을 다시 제출', '브랜드와 1:1 채팅, 읽음·입력 중 표시', '신청 철회, 참여 취소, 기간 연장 요청'],
             media: {src: workspace, poster: workspacePoster, alt: '참여 중인 캠페인 일정과 채팅 화면', width: 960, height: 600},
         },
         {
             title: '업체의 참여자·배송·환급 관리',
-            points: ['채널 지표와 완료 이력을 보고 여러 명을 한 번에 선정', '송장번호 입력과 선정자 배송지 엑셀 내려받기', '구매 인증 확인과 환급 처리'],
+            points: ['선정 방식을 업체 직접, 운영자 위임, 선착순 중에서 선택', '신청 당시의 채널 지표와 완료 이력을 보고 여러 명을 한 번에 선정', '송장번호 입력과 선정자 배송지 엑셀 내려받기, 구매 인증 확인과 환급 처리'],
             media: {src: seller, poster: sellerPoster, alt: '업체가 참여자 상세와 배송을 관리하는 화면', width: 960, height: 600},
         },
         {
             title: '운영자의 최종 승인과 신고 처리',
-            points: ['협찬 표시와 규정 위반을 확인한 뒤 콘텐츠 최종 승인', '신고 당시 내용을 보존해 글이 지워져도 판단 가능', '기간별 운영 리포트와 엑셀 내려받기'],
+            points: ['가장 최근 제출물과 업체 검수 결과를 함께 보고 콘텐츠 최종 승인', '신고 당시 내용을 보존해 글이 지워져도 판단 가능', '문의 답변, 기간별 운영 리포트와 엑셀 내려받기'],
             media: {src: admin, poster: adminPoster, alt: '운영자가 신고와 콘텐츠를 처리하는 화면', width: 960, height: 600},
         },
         {
             title: 'AI 캠페인 초안과 제출 전 점검',
-            points: ['업체 1인 하루 20회, 참여자 1인 하루 10회로 제한', '입력에 없는 가격·수치·효능은 업체가 채울 자리로 비워 둠', '점검 결과는 참고용이며 최종 판단은 사람이 담당'],
+            points: ['업체 1인 하루 20회, 참여자 1인 하루 10회로 기능별 따로 제한', '점검 결과를 확인됨, 보완 필요, 직접 확인으로 나눠 표시', '입력에 없는 가격·수치·효능은 비워 두고, 실패해도 작성 중인 내용은 유지'],
             media: {src: ai, poster: aiPoster, alt: 'AI로 캠페인 초안을 만들고 제출 전 점검을 하는 화면', width: 960, height: 600},
         },
     ],
     metrics: {
-        note: '2026-11-19 저장소 기준',
+        note: 'API·테이블은 2026-11-19 저장소 기준, 테스트는 공개 문서의 최신 검증 기록 기준',
         items: [
             {value: '302개', label: 'API'},
             {value: '76개', label: '테이블'},
-            {value: '287개', label: '백엔드 테스트'},
-            {value: '274개', label: '화면 단위 테스트'},
+            {value: '305건', label: '서버 테스트'},
+            {value: '284건', label: '웹 테스트 (UTC·한국 시간 각각 통과)'},
         ],
     },
     decisions: [
@@ -89,7 +90,7 @@ export const movrit: ProjectDetail = {
             title: '선착순·선정 인원 초과 방지',
             problem: '담당자 두 명이 동시에 선정하면 둘 다 자리가 남았다고 판단해 모집 인원을 넘길 수 있었습니다.',
             solution: '캠페인 행을 PESSIMISTIC_WRITE로 잠근 뒤 선정 인원을 셉니다. 선착순 신청도 저장과 같은 트랜잭션에서 처리하고, 자리가 없으면 409로 돌려보냅니다.',
-            result: '동시에 보낸 두 요청 중 한 건만 성공하는 것을 자동 점검으로 확인했습니다.',
+            result: '마지막 한 자리에 두 사람이 동시에 신청하면 한 건만 성공하고, 다른 한 건은 409로 거절합니다.',
         },
         {
             title: 'LLM 비용 통제와 프롬프트 주입 방어',
@@ -104,6 +105,30 @@ export const movrit: ProjectDetail = {
             result: '다른 사람 ID로 접근해 보는 자동 점검 51항목을 만들었고, 옮긴 파일 45개의 해시 값이 전후로 같은 것을 확인했습니다.',
         },
         {
+            title: '선정 방식별 권한 분리',
+            problem: '캠페인마다 업체가 직접 고르거나, 운영자에게 맡기거나, 선착순으로 정하는 방식이 달라 누가 선정할 수 있는지가 섞일 수 있었습니다.',
+            solution: '캠페인에 선정 방식(BRAND_DIRECT, OPERATOR, FIRST_COME)을 두고 서버가 역할과 캠페인 소유 여부를 함께 확인합니다. 선착순은 방문형에서만 허용하고, 신청이 들어온 뒤에는 선정 방식을 바꿀 수 없게 했습니다.',
+            result: '운영자에게 맡긴 캠페인을 업체가 선정하거나, 신청 이후 방식을 바꾸는 요청은 409로 거절합니다.',
+        },
+        {
+            title: '신청 뒤 바뀐 프로필이 심사를 흔들지 않게',
+            problem: '참여자가 신청한 뒤 채널 프로필이나 지표를 고치면, 업체가 보는 심사 근거가 신청 당시와 달라질 수 있었습니다.',
+            solution: '현재 채널 정보와 신청 당시 지표를 나눠 신청 시점의 값을 따로 저장했습니다(Flyway V25).',
+            result: '업체는 신청할 때의 지표로 심사하고, 이후 프로필 변경은 기존 신청에 영향을 주지 않습니다.',
+        },
+        {
+            title: '업로드 이미지의 공개 범위',
+            problem: '캠페인 이미지는 누구나 봐야 하지만, 방문 증빙과 구매 인증은 본인과 담당 업체만 봐야 합니다.',
+            solution: '이미지는 형식 검사(JPG, PNG, WebP, 5MiB 이하)와 실제 디코딩을 거쳐 올리고, 공개 캠페인에 연결된 이미지만 공개 조회되게 했습니다. 증빙 파일은 공개 이미지와 분리해 신청자, 담당 업체, 무관한 회원별로 접근을 나눠 확인합니다.',
+            result: '연결되지 않은 이미지와 다른 업체의 미리보기는 404로 응답합니다.',
+        },
+        {
+            title: '운영자 문의 답변이 저장되지 않던 문제',
+            problem: '운영자가 문의 목록은 볼 수 있었지만 답변을 저장하면 404 오류가 났습니다.',
+            solution: '웹이 목록 조회 주소(/api/inquiries/admin)에 답변 경로를 붙여 요청한 것이 원인이었습니다. 목록 주소는 유지하고 답변은 전용 주소(PATCH /api/inquiries/{id}/answer)로 보내도록 고쳤고, 권한은 서버에서 확인합니다.',
+            result: '테스트 환경에서 운영자 저장과 작성자 재조회는 200, 일반 회원의 등록과 덮어쓰기는 403, 공백 답변은 400, 종료된 문의에 다시 답변하면 409로 확인했고, 거절된 경우에도 기존 답변은 그대로 남았습니다.',
+        },
+        {
             title: '채팅에 WebSocket 대신 SSE를 고른 이유',
             problem: '채팅은 실시간으로 받아야 하지만, 보내기까지 양방향 연결로 묶을 필요가 있는지 판단해야 했습니다.',
             solution: '보내기는 일반 POST로, 받기만 SSE로 처리했습니다. 메시지·읽음·입력 중·가림 이벤트를 한 스트림으로 보내고, 25초마다 빈 이벤트를 보내 연결을 유지합니다.',
@@ -116,7 +141,7 @@ export const movrit: ProjectDetail = {
             {title: '선정', text: '업체 또는 선착순으로 확정합니다'},
             {title: '체험', text: '배송, 방문, 구매로 진행합니다'},
             {title: '제출', text: '콘텐츠 링크를 올립니다'},
-            {title: '업체 검토', text: '확인하거나 수정을 요청합니다'},
+            {title: '업체 검토', text: '확인하거나 수정을 요청하면 참여자가 다시 제출합니다'},
             {title: '최종 승인', text: '운영자가 확인하면 완료됩니다'},
         ],
     },

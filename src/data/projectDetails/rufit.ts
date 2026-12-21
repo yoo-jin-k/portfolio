@@ -15,7 +15,7 @@ import journalPoster from '../../assets/projects/rufit/journal-poster.webp';
 const phone = {shape: 'phone' as const, width: 402, height: 874};
 const repo = 'https://github.com/yoo-jin-k/rufit-backend/blob/main/src/main/java/com/rufit';
 
-// 근거: rufit-backend README
+// 근거: rufit-backend README, rufit_docs GitBook (planning/features, design/user-flow, backend/authentication, backend/storage, database/records, testing/incidents)
 export const rufit: ProjectDetail = {
     slug: 'rufit',
     name: '루핏 (Rufit)',
@@ -36,6 +36,7 @@ export const rufit: ProjectDetail = {
         {label: '안드로이드 설치 (APK)', url: 'https://api.rufit.yjinee.com/android'},
         {label: 'GitHub 백엔드', url: 'https://github.com/yoo-jin-k/rufit-backend'},
         {label: 'GitHub 프론트', url: 'https://github.com/yoo-jin-k/rufit-frontend'},
+        {label: 'GitBook 문서', url: 'https://dbwls-0811.gitbook.io/rufit/'},
     ],
     hero: {src: hero, poster: heroPoster, alt: '루핏 앱의 주요 화면을 넘겨 보는 영상', ...phone},
     status: [
@@ -57,17 +58,17 @@ export const rufit: ProjectDetail = {
     features: [
         {
             title: '세트 입력과 휴식 타이머',
-            points: ['종목마다 지난 기록 표시', '세트 체크 시 타이머 자동 시작, 10초 단위 조절', '이전 기록을 한 번에 불러오기'],
+            points: ['종목마다 지난 기록 표시, 이전 기록을 한 번에 불러오기', '세트 종류(일반, 준비, 드롭, 실패)와 선택 입력인 자각도 기록', '세트 체크 시 휴식 타이머 자동 시작, 조정과 건너뛰기', '플랭크 같은 시간 종목은 횟수 대신 초 단위로 기록'],
             media: {src: session, poster: sessionPoster, alt: '세트를 입력하고 휴식 타이머가 시작되는 화면', ...phone},
         },
         {
             title: '종목 110종 검색',
-            points: ['별칭 240개로 다른 이름도 검색', '부위·도구 필터와 여러 종목 한 번에 추가', '종목별 휴식 시간 설정'],
+            points: ['별칭 240개로 다른 이름도 검색', '부위·도구 필터, 즐겨찾기와 여러 종목 한 번에 추가', '직접 만든 종목의 수정, 보관, 복원과 종목별 휴식 시간 설정'],
             media: {src: picker, poster: pickerPoster, alt: '운동 종목을 검색해 고르는 화면', ...phone},
         },
         {
             title: '운동 달력',
-            points: ['운동한 날과 그날의 기록 확인', '이번 달 달성률 표시', '빠뜨린 날은 과거 기록으로 추가'],
+            points: ['운동한 날과 그날의 기록 확인', '달성률은 그달 운동한 고유 날짜 수를 전체 일수로 나눠 계산', '빠뜨린 날은 운동 날짜를 지정해 과거 기록으로 추가'],
             media: {src: calendar, poster: calendarPoster, alt: '운동한 날이 표시된 달력 화면', ...phone},
         },
         {
@@ -77,16 +78,16 @@ export const rufit: ProjectDetail = {
         },
         {
             title: '오운완 기록과 응원',
-            points: ['사진과 한 줄 메모로 운동 완료 기록', '사진 없이도 저장 가능', '친구의 응원을 알림으로 확인'],
+            points: ['사진과 한 줄 메모로 운동 완료 기록, 기본 공개 범위는 비공개', '사진 업로드와 운동 기록을 분리해 저장 (실기기 확인 예정)', '친구 신청·차단·신고와 친구의 응원 알림'],
             media: {src: journal, poster: journalPoster, alt: '운동 완료 사진과 메모를 남기는 화면', ...phone},
         },
     ],
     metrics: {
-        note: '저장소 README 기준',
+        note: '테이블·종목은 저장소 README, 테스트는 2026년 12월 19일 공개 문서 검증 기록 기준',
         items: [
             {value: '37개', label: '앱 테이블'},
-            {value: '257개', label: '백엔드 테스트'},
-            {value: '286개', label: '프론트 테스트'},
+            {value: '276건', label: '서버 테스트'},
+            {value: '347건', label: '앱 테스트'},
             {value: '110종', label: '기본 운동 종목'},
         ],
     },
@@ -109,6 +110,12 @@ jdbc.update("update auth_refresh_tokens set used_at=? where token_hash=?",
     now, hash);
 return issue(/* 새 토큰 발급 */);`,
             },
+        },
+        {
+            title: '앱을 다시 켜면 로그인이 풀리던 문제',
+            problem: '토큰 갱신 응답을 받기 전에 앱이 닫히면, 서버는 토큰을 교체했는데 기기에는 교체 전 토큰만 남았습니다. 다음 실행 때 이 토큰을 보내면 재사용으로 판단해 로그인이 풀렸습니다.',
+            solution: '교체 전후 토큰의 관계를 기록하고(Flyway V44), 새 토큰이 아직 쓰이지 않았고 10분 안이면 제한적으로 재시도를 허용했습니다.',
+            result: '재사용 감지는 유지하면서, 응답 유실로 인한 로그아웃만 구분해 처리합니다.',
         },
         {
             title: '오프라인 기록 중복 방지',
@@ -134,9 +141,26 @@ if (existing.isPresent()) {
             result: '버전이 다르면 409로 알려 앱이 최신 기록을 다시 불러옵니다.',
         },
         {
+            title: '계정이 바뀌어도 기록이 섞이지 않게',
+            problem: '로그인 없이 쌓은 기록이나 전송 대기 기록이, 다른 계정으로 다시 로그인했을 때 그 계정으로 넘어갈 수 있었습니다.',
+            solution: '대기 기록을 계정별로 나눠 보관하고, 이전할 때는 다시 로그인한 사용자가 그 기록의 주인인지 확인합니다. 소유권은 서버의 인증 정보로 결정합니다.',
+        },
+        {
+            title: '플랭크 30초가 30회로 저장되던 구조',
+            problem: '모든 세트를 무게와 횟수로만 저장하면 플랭크 30초가 30회로 남아 운동 이력의 의미가 바뀝니다.',
+            solution: '종목에 기록 방식(WEIGHT_REPS, DURATION)을 두고, 세트에는 횟수와 초 중 한 값만 저장하도록 DB 제약을 추가했습니다(Flyway V46, 1~3600초). 루틴에도 같은 제약을 적용했습니다.',
+            result: '루틴을 복사해 운동을 시작해도 단위가 유지됩니다.',
+        },
+        {
             title: '입력할 때 화면이 흔들리는 문제',
             problem: '키보드가 올라올 때 화면 높이를 줄이는 방식이 iOS의 자동 스크롤과 부딪혀 목록이 흔들렸습니다.',
             solution: '실제 아이폰 녹화를 0.1초 단위로 나눠 원인을 찾았습니다. 입력이 많은 화면은 크기를 유지하고 스크롤 여백만 늘리도록 바꿨습니다.',
+        },
+        {
+            title: '사진 변환 중 오류가 나면 남던 자원',
+            problem: '오운완 사진의 크기를 조정하다 오류가 나면, 앱이 이미 만든 변환 자원을 해제하지 못했습니다.',
+            solution: '변환을 시작하는 시점부터 오류 처리 범위를 넓혀, 어느 단계에서 멈추더라도 그때까지 만든 자원만 한 번씩 해제하고 처음 난 오류를 그대로 전달하도록 바꿨습니다.',
+            result: '수정 전 2건이 실패하던 사진 처리 검사 9건이 모두 통과했습니다.',
         },
     ],
     flow: {

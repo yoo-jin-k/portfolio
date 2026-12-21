@@ -13,6 +13,7 @@
     gap: 48px;
 }
 
+.pd-hero__grid--text { grid-template-columns: minmax(0, 1fr); }
 .pd-hero__grid--phone { grid-template-columns: minmax(0, 1fr) 280px; padding-right: 10%; }
 
 .pd-hero__label { font-size: 14px; font-weight: 600; color: var(--accent); }
@@ -202,11 +203,38 @@
 
 /* ---------- 이전·다음 ---------- */
 .pd-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 72px; }
-.pd-pager a { padding: 20px 24px; transition: border-color .15s; }
-.pd-pager a:hover { border-color: var(--accent); }
-.pd-pager span { display: block; font-size: 14px; color: var(--text-label); }
-.pd-pager strong { display: block; margin-top: 2px; font-size: 18px; }
-.pd-pager__next { grid-column: 2; text-align: right; }
+/* 글 아래에 긴 화살표(이미지)를 깔고, 화살촉 쪽으로 여백을 둬 글이 화살표 위에 얹히게 합니다.
+   ::before는 기본 회색, ::after는 hover용 검은 화살표이며 겹쳐 두고 투명도만 바꿉니다.
+   (hover 이미지를 미리 불러와 두므로 처음 마우스를 올릴 때 깜빡이지 않습니다.) */
+.pd-pager__link {
+    --arrow-w: 220px;
+    --arrow-h: 41px;
+    position: relative;
+    display: block;
+    min-width: var(--arrow-w);
+    padding: 0 calc(var(--arrow-w) * .4) calc(var(--arrow-h) * .5) 18px;
+    color: var(--text);
+}
+.pd-pager__link::before, .pd-pager__link::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: var(--arrow-w);
+    height: var(--arrow-h);
+    background: url('../assets/ui/pager-arrow.png') no-repeat center / 100% 100%;
+    pointer-events: none;
+    transition: opacity .15s;
+}
+.pd-pager__link::after { background-image: url('../assets/ui/pager-arrow-hover.png'); opacity: 0; }
+.pd-pager__link:hover::after, .pd-pager__link:focus-visible::after { opacity: 1; }
+.pd-pager__link > span { display: block; font-size: 14px; color: var(--text-label); }
+.pd-pager__link strong { position: relative; display: block; margin-top: 2px; font-size: 18px; transition: color .15s; }
+.pd-pager__link:hover strong, .pd-pager__link:focus-visible strong { color: var(--accent); }
+.pd-pager__next { grid-column: 2; justify-self: end; text-align: right; }
+.pd-pager__next::before, .pd-pager__next::after { right: 0; }
+/* 이전 링크는 같은 이미지를 좌우로 뒤집어 화살촉이 왼쪽을 향하게 합니다. */
+.pd-pager__prev { justify-self: start; padding-left: calc(var(--arrow-w) * .4); padding-right: 18px; }
+.pd-pager__prev::before, .pd-pager__prev::after { left: 0; transform: scaleX(-1); }
 
 @media (max-width: 860px) {
     .pd-hero { padding-top: 40px; }
@@ -226,6 +254,9 @@
     .pd-status > div, .pd-stack > div { grid-template-columns: minmax(0, 1fr); }
     .pd-decision { padding: 24px 20px; }
     .pd-hero .btn { flex: 1 1 auto; }
-    .pd-pager strong { font-size: 16px; }
-    .pd-pager a { padding: 16px; }
+    /* 좁은 화면에서는 두 링크를 위아래로 쌓고 화살표를 조금 줄입니다. */
+    .pd-pager { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .pd-pager__next { grid-column: 1; }
+    .pd-pager__link { --arrow-w: 180px; --arrow-h: 34px; }
+    .pd-pager__link strong { font-size: 16px; }
 }
