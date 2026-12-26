@@ -45,7 +45,7 @@ export const moongkle: ProjectDetail = {
         {title: '세 가지 색으로 통일', problem: '색이 많아지면 제품보다 화면 장식이 먼저 보입니다.', solution: '#333333, #BABABA, #FFFFFF를 기본으로 사용해 제품 이미지에 시선이 가도록 했습니다.'},
     ],
     stack: [
-        {title: '퍼블리싱', items: ['HTML5', 'SCSS', 'JavaScript', 'jQuery']},
+        {title: '퍼블리싱', items: ['HTML', 'SCSS', 'JavaScript', 'jQuery']},
         {title: '라이브러리', items: ['Bootstrap']},
     ],
 };

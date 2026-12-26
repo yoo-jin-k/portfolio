@@ -42,7 +42,7 @@ export const nerdy: ProjectDetail = {
         {title: '포인트 색은 중요한 곳에만', problem: '색이 많으면 중요한 정보가 잘 보이지 않습니다.', solution: '검정과 흰색을 기본으로 두고, 보라색(#9201FF)은 중요한 글자에 사용했습니다.'},
     ],
     stack: [
-        {title: '퍼블리싱', items: ['HTML5', 'CSS3', 'JavaScript', 'jQuery']},
+        {title: '퍼블리싱', items: ['HTML', 'CSS', 'JavaScript', 'jQuery']},
         {title: '라이브러리', items: ['Swiper', 'dotdotdot']},
         {title: '디자인', items: ['Adobe XD']},
     ],

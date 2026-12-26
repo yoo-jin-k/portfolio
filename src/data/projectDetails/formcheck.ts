@@ -10,11 +10,15 @@ export const formcheck: ProjectDetail = {
     lead: '정면 거울로는 옆모습이 보이지 않아 얼마나 깊이 앉았는지 알기 어렵습니다. 휴대폰 한 대를 세워 두면 첫 스쿼트를 기준으로 이후 동작의 깊이 변화를 음성으로 알려 주도록 만들었습니다.',
     facts: [
         {label: '기간', value: '2026.12 – 현재'},
-        {label: '형태', value: '개인 프로젝트 (iPhone)'},
+        {label: '형태', value: '개인 프로젝트 (iOS · 웹)'},
         {label: '범위', value: '기획 · 앱 · 카메라 분석 · 백엔드'},
         {label: '배포', value: '출시 전 (TestFlight 베타 준비)'},
     ],
-    links: [{label: 'GitBook 문서', url: 'https://dbwls-0811.gitbook.io/formcheck/'}],
+    links: [
+        {label: 'GitHub 백엔드', url: 'https://github.com/yoo-jin-k/formCheck_backend'},
+        {label: 'GitHub 프론트', url: 'https://github.com/yoo-jin-k/formCheck'},
+        {label: 'GitBook 문서', url: 'https://dbwls-0811.gitbook.io/formcheck/'},
+    ],
     status: [
         {label: '현재 상태', value: '맨몸 스쿼트와 바벨 백스쿼트의 반복 수와 첫 반복 대비 깊이 변화 안내를 검증하는 단계입니다. 데드리프트와 벤치프레스는 횟수 집계만 시험하고 있습니다.'},
         {label: '만든 방식', value: '기능 범위와 운동 판정 기준은 직접 정하고, iPhone에서 운동 흐름을 직접 확인하며 변경 내용을 검토했습니다. 코드 초안, 테스트 작성과 문서 정리에는 AI 코딩 도구를 활용했습니다.'},
@@ -75,11 +79,11 @@ export const formcheck: ProjectDetail = {
         },
     ],
     metrics: {
-        note: '2026년 12월 19일 이후 자동 검사 기준 · 웹과 모바일을 따로 실행해 중복 집계하지 않음',
+        note: '2026년 12월 기준',
         items: [
-            {value: '105건', label: '웹·공용 판정 테스트 (판정 수정 후)'},
-            {value: '72건', label: '모바일 테스트'},
-            {value: '104건', label: '서버 테스트 (판정 수정 전 실행)'},
+            {value: '199건', label: '판정·웹 테스트'},
+            {value: '76건', label: '앱 테스트'},
+            {value: '107건', label: '서버 테스트'},
             {value: '33개', label: '관절 좌표 형식 (웹·iOS 공통)'},
         ],
     },
@@ -123,7 +127,7 @@ export const formcheck: ProjectDetail = {
         {title: '앱', items: ['React Native', 'Expo', 'TypeScript', 'SQLite']},
         {title: '카메라·분석', items: ['Swift', 'AVFoundation', 'MediaPipe']},
         {title: '판정 규칙', items: ['JavaScript', 'Vite (웹 검증)']},
-        {title: '백엔드', items: ['Python 3.14', 'FastAPI', 'SQLAlchemy', 'Alembic']},
+        {title: '백엔드', items: ['Python', 'FastAPI', 'SQLAlchemy', 'Alembic']},
         {title: '데이터', items: ['PostgreSQL']},
     ],
 };

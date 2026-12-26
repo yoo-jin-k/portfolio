@@ -45,6 +45,15 @@ test('GitBook 문서 링크가 진행 중 프로젝트 상세 페이지에 있�
     });
 });
 
+test('폼체크 상세 페이지에서 백엔드와 프론트 저장소로 연결된다', () => {
+    const project = findProjectByPath('/projects/formcheck/')!;
+    render(<ProjectDetailPage project={project}/>);
+    expect(screen.getByRole('link', {name: 'GitHub 백엔드'}))
+        .toHaveAttribute('href', 'https://github.com/yoo-jin-k/formCheck_backend');
+    expect(screen.getByRole('link', {name: 'GitHub 프론트'}))
+        .toHaveAttribute('href', 'https://github.com/yoo-jin-k/formCheck');
+});
+
 test('폼체크는 대표 이미지 없이 첫 화면을 한 열로 표시한다', () => {
     expect(mainProjectSlugs.slice(0, 4)).toEqual(['banjang', 'formcheck', 'rufit', 'movrit']);
     const project = findProjectByPath('/projects/formcheck/')!;

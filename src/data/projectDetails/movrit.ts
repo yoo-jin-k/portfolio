@@ -146,10 +146,10 @@ export const movrit: ProjectDetail = {
         ],
     },
     stack: [
-        {title: '백엔드', items: ['Java 17', 'Spring Boot 4.1', 'Spring Security', 'Spring Data JPA', 'SSE']},
-        {title: '데이터', items: ['PostgreSQL 18', 'Flyway']},
-        {title: '프론트엔드', items: ['React 19', 'React Router 7', 'Vite 8']},
+        {title: '백엔드', items: ['Java', 'Spring Boot', 'Spring Security', 'Spring Data JPA', 'SSE']},
+        {title: '데이터', items: ['PostgreSQL', 'Flyway']},
+        {title: '프론트엔드', items: ['React', 'React Router', 'Vite']},
         {title: 'AI', items: ['Claude API', 'LlmClient 인터페이스']},
-        {title: '테스트·배포', items: ['JUnit 5', 'Mockito', 'Playwright', 'GitHub Actions', 'Docker Compose', 'Caddy']},
+        {title: '테스트·배포', items: ['JUnit', 'Mockito', 'Playwright', 'GitHub Actions', 'Docker Compose', 'Caddy']},
     ],
 };

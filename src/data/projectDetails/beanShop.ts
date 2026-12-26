@@ -113,10 +113,9 @@ if (action != null && action.equals("/order/orderEachGoods.do"))
     },
     diagram: {src: erd, alt: 'Bean Shop ERD. 회원, 주문, 상품, 장바구니, 상품 이미지 테이블의 관계', caption: 'Bean Shop ERD (테이블 5개)', width: 626, height: 679},
     stack: [
-        {title: '백엔드', items: ['Java 8', 'Spring MVC', 'MyBatis', 'Spring AOP']},
+        {title: '백엔드', items: ['Java', 'Spring MVC', 'Spring AOP', 'MyBatis']},
         {title: '데이터', items: ['Oracle']},
-        {title: '화면', items: ['JSP', 'Apache Tiles', 'JavaScript', 'Bootstrap']},
-        {title: '환경', items: ['Tomcat 8.5', 'Maven', 'Eclipse', 'DBeaver']},
+        {title: '화면', items: ['JSP', 'Apache Tiles']},
     ],
     learned:
         '처음 계획보다 기능을 계속 늘리다 보니 정리가 어려워지는 경험을 했습니다. ' +

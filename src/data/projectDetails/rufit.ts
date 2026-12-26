@@ -175,8 +175,8 @@ if (existing.isPresent()) {
     },
     stack: [
         {title: '앱', items: ['React Native', 'Expo', 'TypeScript', 'AsyncStorage']},
-        {title: '백엔드', items: ['Java 21', 'Spring Boot 4.1', 'Spring Security', 'Spring Data JPA', 'JdbcTemplate']},
-        {title: '데이터', items: ['PostgreSQL 17', 'Flyway']},
+        {title: '백엔드', items: ['Java', 'Spring Boot', 'Spring Security', 'Spring Data JPA', 'JdbcTemplate']},
+        {title: '데이터', items: ['PostgreSQL', 'Flyway']},
         {title: '인증', items: ['카카오 로그인', '구글 로그인', 'PKCE']},
         {title: '테스트·디자인', items: ['JUnit', 'Node test', 'Figma']},
     ],

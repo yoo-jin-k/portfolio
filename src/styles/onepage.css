@@ -229,36 +229,6 @@ section[id], #ongoing { scroll-margin-top: calc(var(--topbar-h) + 16px); }
     color: var(--text-sub);
 }
 
-.flow {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin-top: 20px;
-}
-
-.flow__step {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    line-height: 1;
-    padding: 6px 8px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    background: var(--card);
-    color: var(--text-sub);
-}
-
-.flow__arrow {
-    font-size: 12px;
-    color: var(--text-label);
-}
-
-.flow__step--accent {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: var(--accent-soft);
-}
-
 .now-badge {
     display: inline-flex;
     align-items: center;

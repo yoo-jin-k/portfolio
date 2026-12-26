@@ -110,9 +110,9 @@ export const banjang: ProjectDetail = {
         ],
     },
     stack: [
-        {title: '엔진', items: ['Python 3.12', 'uv', 'asyncio', 'Pydantic v2', 'Typer', 'structlog']},
+        {title: '엔진', items: ['Python', 'uv', 'asyncio', 'Pydantic', 'Typer', 'structlog']},
         {title: '실행 관리', items: ['상태 머신 (Enum 전이표)', 'graphlib', 'Git Worktree']},
-        {title: '저장', items: ['SQLite (WAL)', 'SQLAlchemy 2.0', 'Alembic']},
+        {title: '저장', items: ['SQLite (WAL)', 'SQLAlchemy', 'Alembic']},
         {title: '품질', items: ['pytest', 'ruff', 'pyright']},
         {title: '화면 (예정)', items: ['Electron', 'React', 'TypeScript', 'Tailwind']},
     ],

@@ -9,7 +9,7 @@ export type EducationItem = {
 export const education: EducationItem[] = [
     {
         period: '2023.10 – 2027.02',
-        text: '국가평생교육진흥원(학점은행제) · 컴퓨터공학 (졸업예정)',
+        text: '국가평생교육진흥원(학점은행제) · 컴퓨터공학 학사 (졸업 예정)',
     },
     {
         period: '2022.08 – 2022.12',
@@ -21,6 +21,6 @@ export const education: EducationItem[] = [
     },
     {
         period: '2014.03 – 2017.03',
-        text: '국제대학 · IT(컴퓨터정보) 졸업',
+        text: '국제대학교 · IT(컴퓨터정보) 전문학사 졸업',
     },
 ];

@@ -1,5 +1,5 @@
 // 경력 섹션. 글은 src/data/experience.ts에서 고칩니다.
-// - 위: 백엔드 경력 회사 카드 (회사 → 성과 한 줄 → 프로젝트별 업무 → 기술 태그)
+// - 위: 백엔드 경력 회사 카드 (회사 → 성과 한 줄 → 프로젝트별 업무와 기술 태그)
 // - 아래: '이전 경력' 묶음 (퍼블리싱·프론트엔드 시절 회사를 한 행씩)
 import React from 'react';
 import {Experience, experiences, PastCareer, pastCareerNote, pastCareers} from '../../data/experience';
@@ -20,9 +20,9 @@ const ExperienceCard = ({exp}: {exp: Experience}) => (
                     <h4 className="exp-project__name">{project.name}</h4>
                     {project.summary && <p className="card__desc">{project.summary}</p>}
                     <BulletList items={project.tasks}/>
+                    {project.tags && project.tags.length > 0 && <TagList items={project.tags}/>}
                 </div>
             ))}
-            <TagList items={exp.tags}/>
         </div>
     </article>
 );

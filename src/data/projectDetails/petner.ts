@@ -91,10 +91,9 @@ export const petner: ProjectDetail = {
     ],
     diagram: {src: erd, alt: 'Petner 데이터베이스 ERD. 회원, 반려동물, 돌봄 신청, 채팅, 게시판 테이블의 관계', caption: 'Petner ERD (직접 설계)', width: 2000, height: 1626},
     stack: [
-        {title: '백엔드', items: ['Java', 'Spring MVC', 'Spring Security', 'MyBatis', 'WebSocket', 'AOP']},
+        {title: '백엔드', items: ['Java', 'Spring MVC', 'Spring Security', 'WebSocket', 'MyBatis', 'AOP']},
         {title: '데이터', items: ['Oracle']},
-        {title: '화면', items: ['JSP', 'jQuery', 'Ajax', 'HTML/CSS']},
-        {title: '외부 서비스', items: ['카카오 로그인', 'Kakao Map API', '우편번호 API', 'Gmail SMTP']},
-        {title: '협업', items: ['GitHub', 'Notion', 'Figma']},
+        {title: '화면', items: ['JSP', 'Ajax']},
+        {title: '외부 서비스', items: ['카카오 로그인', 'Kakao Map API', 'Gmail SMTP']},
     ],
 };
