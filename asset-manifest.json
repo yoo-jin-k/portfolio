@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.a4f3a410.css",
-    "main.js": "/static/js/main.a15ecd1c.js",
+    "main.css": "/static/css/main.79ed86df.css",
+    "main.js": "/static/js/main.a2cfa61c.js",
     "static/media/participant-apply.webp": "/static/media/participant-apply.86b44c443a31c795b94a.webp",
     "static/media/ai.webp": "/static/media/ai.d44dc00289b69637781f.webp",
     "static/media/petner_main.png": "/static/media/petner_main.cc0fd25936af56cede5d.png",
@@ -48,11 +48,11 @@
     "static/media/journal-poster.webp": "/static/media/journal-poster.58b5a9830738f6b157d9.webp",
     "static/media/menu.webp": "/static/media/menu.a8bf775dc26f2a7a13d5.webp",
     "index.html": "/index.html",
-    "main.a4f3a410.css.map": "/static/css/main.a4f3a410.css.map",
-    "main.a15ecd1c.js.map": "/static/js/main.a15ecd1c.js.map"
+    "main.79ed86df.css.map": "/static/css/main.79ed86df.css.map",
+    "main.a2cfa61c.js.map": "/static/js/main.a2cfa61c.js.map"
   },
   "entrypoints": [
-    "static/css/main.a4f3a410.css",
-    "static/js/main.a15ecd1c.js"
+    "static/css/main.79ed86df.css",
+    "static/js/main.a2cfa61c.js"
   ]
 }
