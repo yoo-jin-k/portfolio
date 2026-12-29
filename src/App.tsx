@@ -4,7 +4,6 @@ import Hero from './components/onepage/Hero';
 import ExperienceSection from './components/onepage/ExperienceSection';
 import ProjectsSection from './components/onepage/ProjectsSection';
 import SkillsSection from './components/onepage/SkillsSection';
-import EducationSection from './components/onepage/EducationSection';
 import ContactSection from './components/onepage/ContactSection';
 import useScrollToHash from './components/shared/useScrollToHash';
 
@@ -12,17 +11,17 @@ import useScrollToHash from './components/shared/useScrollToHash';
 function App() {
     // 상세 페이지의 '프로젝트 목록'(/#projects)으로 돌아왔을 때 해당 섹션으로 이동합니다.
     useScrollToHash();
+    const [filter, setFilter] = React.useState('ALL');
     return (
         <>
-            <TopBar/>
-            <main>
-                <Hero/>
-                <ExperienceSection/>
-                <ProjectsSection/>
-                <SkillsSection/>
-                <EducationSection/>
-                <ContactSection/>
+            <TopBar />
+            <main id="portfolio">
+                <Hero onFilter={setFilter} />
+                <ExperienceSection />
+                <ProjectsSection filter={filter} onFilter={setFilter} />
+                <SkillsSection />
             </main>
+            <ContactSection />
         </>
     );
 }

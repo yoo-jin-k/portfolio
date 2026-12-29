@@ -2,7 +2,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {profile} from '../../data/profile';
 import {copyText} from '../shared/clipboard';
-import {ExternalLink} from '../shared/ui';
+import {ExternalLink, ResumeLink} from '../shared/ui';
 
 type CopyStatus = 'idle' | 'copied' | 'failed';
 
@@ -34,27 +34,30 @@ const ContactSection = () => {
     };
 
     return (
-        <section className="section section--last" id="contact">
-            <div className="container">
-                <div className="contact">
-                    <div>
-                        <h2 className="contact__title">{profile.contactTitle}</h2>
-                        <a href={`mailto:${profile.email}`} className="contact__email">{profile.email}</a>
-                    </div>
-                    <div className="contact__actions">
-                        <button type="button" className="btn btn--light" onClick={onCopy}>
-                            {buttonLabel[status]}
-                        </button>
-                        <ExternalLink href={profile.github} className="btn btn--ghost-dark">GitHub</ExternalLink>
-                    </div>
-                    {/* 화면 낭독기 사용자에게 복사 성공을 알려 줍니다 */}
-                    <span className="sr-only" aria-live="polite">
-                        {status === 'copied' ? '이메일 주소를 복사했어요' : ''}
-                    </span>
+        <footer id="contact">
+            <div className="wrap">
+                <h2>{profile.closing}</h2>
+                <p>{profile.contactTitle}</p>
+                <span className="contact-label">연락처 </span>
+                <a href={'mailto:' + profile.email}>{profile.email}</a>
+                <button className="btn" onClick={onCopy} aria-live="polite">
+                    {buttonLabel[status]}
+                </button>
+                <div className="chips">
+                    <a className="chip" href={'mailto:' + profile.email}>
+                        EMAIL
+                    </a>
+                    <ExternalLink className="chip" href={profile.github}>
+                        GITHUB
+                    </ExternalLink>
+                    <ResumeLink className="chip">RESUME PDF</ResumeLink>
+                    <a className="chip" href="#home">
+                        TOP ↑
+                    </a>
                 </div>
+                <small>© 2026 {profile.name}</small>
             </div>
-        </section>
+        </footer>
     );
 };
-
 export default ContactSection;

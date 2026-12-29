@@ -8,7 +8,10 @@ export type SkillGroup = {
 
 export const skillGroups: SkillGroup[] = [
     {title: '언어', items: ['Java', 'TypeScript', 'Python']},
-    {title: '프레임워크', items: ['Spring Boot', 'Spring Data JPA', 'Querydsl', 'Spring Security', 'FastAPI', 'React', 'React Native']},
+    {
+        title: '프레임워크',
+        items: ['Spring Boot', 'Spring Data JPA', 'Querydsl', 'Spring Security', 'FastAPI', 'React', 'React Native'],
+    },
     {title: 'DB', items: ['MySQL', 'PostgreSQL', 'Flyway']},
     {title: '인프라', items: ['AWS EC2', 'Docker', 'GitHub Actions']},
     {title: 'AI', items: ['Claude API 연동 (LLM 기능 개발)']},

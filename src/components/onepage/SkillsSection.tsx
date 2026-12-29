@@ -1,19 +1,27 @@
-// 기술 섹션: 분야별 카드에 기술 태그를 나열합니다. 글은 src/data/skills.ts에서 고칩니다.
-import React from 'react';
 import {skillGroups} from '../../data/skills';
-import {Section, TagList} from '../shared/ui';
-
-const SkillsSection = () => (
-    <Section id="skills" label="SKILLS" title="기술">
-        <div className="grid grid--skills">
-            {skillGroups.map((group) => (
-                <article key={group.title} className="card card--pad">
-                    <h3 className="card__title card__title--sm">{group.title}</h3>
-                    <TagList items={group.items}/>
-                </article>
-            ))}
-        </div>
-    </Section>
-);
-
-export default SkillsSection;
+import {TagList} from '../shared/ui';
+import EducationSection from './EducationSection';
+export default function SkillsSection() {
+    return (
+        <section id="skills">
+            <div className="wrap">
+                <div className="label">05 · SKILLS &amp; EDUCATION / 기술</div>
+                <h2>
+                    SKILLS<i>.</i>
+                </h2>
+                <div className="grid">
+                    {skillGroups.map((g) => (
+                        <div className="row" key={g.title}>
+                            <h3>{g.title}</h3>
+                            <TagList items={g.items} />
+                        </div>
+                    ))}
+                </div>
+                <h3 id="education">EDUCATION <small>교육</small></h3>
+                <div className="school">
+                    <EducationSection />
+                </div>
+            </div>
+        </section>
+    );
+}

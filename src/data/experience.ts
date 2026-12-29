@@ -106,9 +106,6 @@ export const experiences: Experience[] = [
     },
 ];
 
-// '이전 경력' 묶음 머리에 붙는 설명 한 줄
-export const pastCareerNote = '웹 퍼블리싱과 프론트엔드 개발로 시작했습니다';
-
 // 이전 경력도 최근 순서로 적습니다.
 export const pastCareers: PastCareer[] = [
     {
@@ -149,3 +146,6 @@ export const pastCareers: PastCareer[] = [
         tags: ['JavaScript', 'Adobe XD'],
     },
 ];
+
+// 승인된 정적 시안의 경력 소개입니다.
+export const careerIntro = '회사에서 맡은 프로젝트와 성과입니다. 최근 순으로 정리했습니다.';

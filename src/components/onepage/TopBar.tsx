@@ -8,10 +8,10 @@ const links = navItems.map((item) => ({href: `#${item.id}`, label: item.label}))
 
 const TopBar = () => (
     <SiteHeader
-        homeHref="#top"
+        homeHref="#home"
         navLabel="섹션 이동"
         links={links}
-        action={<ResumeLink className="btn btn--primary btn--sm">이력서 PDF</ResumeLink>}
+        action={<ResumeLink className="pill">이력서 PDF</ResumeLink>}
     />
 );
 

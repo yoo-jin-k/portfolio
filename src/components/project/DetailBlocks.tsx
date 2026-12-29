@@ -1,134 +1,304 @@
-// 프로젝트 상세 페이지를 이루는 화면 조각들입니다. 클래스 이름은 src/styles/project-detail.css에 있습니다.
-// 각 조각은 데이터(src/data/projectDetails/types.ts)의 한 항목을 그대로 받아 그립니다.
-import React from 'react';
+import React, {useEffect, useRef, useState} from 'react';
+import {DetailDecision, DetailFeature, DetailMedia, ProjectDetail} from '../../data/projectDetails/types';
 import {projectPath} from '../../data/projectDetails';
-import {DetailDecision, DetailFeature, ProjectDetail, TitledText} from '../../data/projectDetails/types';
-import {BulletList, ExternalLink, TagList} from '../shared/ui';
+import {BulletList, ExternalLink} from '../shared/ui';
 import ProjectMedia from './ProjectMedia';
 
-type LabeledValue = {label: string; value: string};
-
-// 이름표와 값이 짝을 이루는 표(기간·역할, 문제·해결 등). 모양은 className으로 정합니다.
-export const Facts = ({items, className}: {items: LabeledValue[]; className: string}) => (
-    <dl className={className}>
-        {items.map((item) => (
-            <div key={item.label}>
-                <dt>{item.label}</dt>
-                <dd>{item.value}</dd>
-            </div>
-        ))}
-    </dl>
-);
-
-// '풀고 싶었던 문제' / '해결 방향' 한 열
-export const WhyColumn = ({title, items}: {title: string; items: TitledText[]}) => (
-    <div>
-        <h3 className="pd-why__label">{title}</h3>
-        <ul className="pd-why__list">
-            {items.map((item) => (
-                <li key={item.title}>
-                    <strong>{item.title}</strong>
-                    <p>{item.text}</p>
-                </li>
-            ))}
-        </ul>
-    </div>
-);
-
-// 주요 기능 하나. 이미지가 없으면 글만 있는 모양(pd-feature--text)으로 보여 줍니다.
-export const Feature = ({feature}: {feature: DetailFeature}) => (
-    <article className={`pd-feature${feature.media ? '' : ' pd-feature--text'}`}>
-        {feature.media && <ProjectMedia media={feature.media}/>}
-        <div>
-            <h3 className="pd-feature__title">{feature.title}</h3>
-            <BulletList items={feature.points}/>
-        </div>
-    </article>
-);
-
-// 기능 목록의 배치 방식.
-// 휴대폰 화면은 세로로 길어 여러 장을 나란히, 넓은 화면은 크게 번갈아, 이미지가 없으면 글만 놓습니다.
-export const featureLayout = (features: DetailFeature[]) => {
-    if (features.some((f) => f.media?.shape === 'phone')) return 'phone';
-    if (features.some((f) => f.media)) return 'wide';
-    return 'text';
-};
-
-// 기술적으로 고민한 점 하나: 문제 → 해결 → 결과, 있으면 핵심 코드
-export const Decision = ({decision}: {decision: DetailDecision}) => {
-    const rows: LabeledValue[] = [
-        {label: '문제', value: decision.problem},
-        {label: '해결', value: decision.solution},
-        ...(decision.result ? [{label: '결과', value: decision.result}] : []),
-    ];
+export const pad = (n: number) => String(n).padStart(2, '0');
+export function Block({
+    id,
+    label,
+    children,
+    className,
+}: {
+    id?: string;
+    label?: string;
+    children: React.ReactNode;
+    className?: string;
+}) {
     return (
-        <article className="pd-decision">
-            <h3 className="pd-decision__title">{decision.title}</h3>
-            <div className="pd-decision__body">
-                <Facts className="pd-decision__rows" items={rows}/>
-                {decision.code && (
-                    <div className="pd-code">
-                        <p>
-                            <span>설명용으로 줄인 코드</span>
-                            <ExternalLink href={decision.code.url}>{decision.code.label} 전체 보기</ExternalLink>
-                        </p>
-                        {/* 가로로 긴 코드를 키보드로도 스크롤할 수 있도록 tabIndex를 줍니다 */}
-                        <pre tabIndex={0} aria-label={`${decision.title} 코드`}><code>{decision.code.body}</code></pre>
+        <section id={id} className={className}>
+            <div className="wrap">
+                {label && <div className="label">{label}</div>}
+                {children}
+            </div>
+        </section>
+    );
+}
+export function Facts({items, status = false}: {items: ProjectDetail['facts']; status?: boolean}) {
+    return (
+        <dl
+            className={status ? 'status-list' : 'metadata'}
+            style={{'--columns': items.length === 3 ? 3 : 4} as React.CSSProperties}
+        >
+            {items.map((f) => (
+                <div key={f.label}>
+                    <dt>{f.label}</dt>
+                    <dd>{f.value}</dd>
+                </div>
+            ))}
+        </dl>
+    );
+}
+export function Tokens({items}: {items: string[]}) {
+    return (
+        <div className="tokens">
+            {items.map((item) => (
+                <span key={item}>{item}</span>
+            ))}
+        </div>
+    );
+}
+export function Issues({project: {problems, approaches}}: {project: ProjectDetail}) {
+    const length = Math.max(problems.length, approaches.length);
+    if (!length) return null;
+    return (
+        <Block label="해결하려는 문제">
+            <h2>Why it was needed.</h2>
+            <div className={length === 2 ? 'issue-grid is-pair' : 'issue-grid'}>
+                {Array.from({length}, (_, i) => {
+                    const p = problems[i],
+                        s = approaches[i];
+                    return (
+                        <div className="issue-card" key={i} style={{'--index': i} as React.CSSProperties}>
+                            {p && (
+                                <>
+                                    <div className="issue-top">
+                                        <span className="issue-number">{pad(i + 1)}</span>
+                                        <span className="issue-label">문제</span>
+                                    </div>
+                                    <h3>{p.title}</h3>
+                                    <p>{p.text}</p>
+                                </>
+                            )}
+                            {p && s && (
+                                <div className="issue-link" aria-hidden="true">
+                                    <span>↓</span>
+                                </div>
+                            )}
+                            {s && (
+                                <div className="issue-solution">
+                                    <span>해결 방식</span>
+                                    <h3>{s.title}</h3>
+                                    <p>{s.text}</p>
+                                </div>
+                            )}
+                        </div>
+                    );
+                })}
+            </div>
+        </Block>
+    );
+}
+
+export function Decisions({
+    items,
+    trouble = false,
+    title,
+}: {
+    items: DetailDecision[];
+    trouble?: boolean;
+    title?: string;
+}) {
+    const entries = items.filter((d) => (d.kind === 'trouble') === trouble);
+    if (!entries.length) return null;
+    return (
+        <Block id={trouble ? 'trouble' : 'design'} label={trouble ? '트러블슈팅' : '설계 결정'}>
+            <h2>{trouble ? 'Troubleshooting.' : 'Key decisions.'}</h2>
+            {title && <p>{title}</p>}
+            <div>
+                {entries.map((d, i) => (
+                    <div key={d.title} className={d.code ? 'decision has-code' : 'decision'}>
+                        <div>
+                            <span className="serial">{pad(i + 1)}</span>
+                            {trouble && <span className="incident-badge">실제 발생</span>}
+                            <h3>{d.title}</h3>
+                            <div className="mini">문제</div>
+                            <p>{d.problem}</p>
+                            <div className="mini">해결</div>
+                            <p>{d.solution}</p>
+                            {d.result && (
+                                <>
+                                    <div className="mini">결과</div>
+                                    <p>{d.result}</p>
+                                </>
+                            )}
+                        </div>
+                        {d.code && (
+                            <div className="code-box">
+                                <div className="code-top">
+                                    {d.code.label}
+                                    <ExternalLink href={d.code.url}>VIEW ON GITHUB ↗</ExternalLink>
+                                </div>
+                                <pre tabIndex={0}>
+                                    <code>{d.code.body}</code>
+                                </pre>
+                            </div>
+                        )}
+                    </div>
+                ))}
+            </div>
+        </Block>
+    );
+}
+
+export function Lightbox({media, close}: {media: DetailMedia; close: () => void}) {
+    const dialog = useRef<HTMLDialogElement>(null);
+    useEffect(() => {
+        const node = dialog.current!;
+        const trigger = document.activeElement;
+        node.showModal?.();
+        return () => {
+            node.close?.();
+            if (trigger instanceof HTMLElement) trigger.focus();
+        };
+    }, []);
+    return (
+        <dialog
+            ref={dialog}
+            id="lightbox"
+            aria-label={media.alt}
+            onCancel={close}
+            onClick={(e) => {
+                if (e.target === e.currentTarget) close();
+            }}
+        >
+            <button aria-label="이미지 닫기" onClick={close}>
+                ×
+            </button>
+            <ProjectMedia media={media} eager />
+        </dialog>
+    );
+}
+
+export function Carousel({features, expand}: {features: DetailFeature[]; expand: (media: DetailMedia) => void}) {
+    const [current, setCurrent] = useState(0);
+    const start = useRef<number>();
+    const count = features.length;
+    if (!count) return null;
+    const {title, media} = features[current];
+    const move = (delta: number) => setCurrent((i) => Math.max(0, Math.min(count - 1, i + delta)));
+    return (
+        <Block id="features" label="주요 기능">
+            <div className="spread">
+                <h2>Made to be used.</h2>
+                <span className="feature-total">{pad(count)} FEATURES</span>
+            </div>
+            <div
+                className="carousel"
+                tabIndex={0}
+                role="region"
+                aria-label="주요 기능"
+                onKeyDown={(e) => {
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        move(e.key === 'ArrowRight' ? 1 : -1);
+                    }
+                }}
+            >
+                <div className="chapter-top">
+                    <h3>{title}</h3>
+                    <div className="controls">
+                        <span aria-live="polite" aria-atomic="true">
+                            <strong>{pad(current + 1)}</strong> / {pad(count)}
+                        </span>
+                        <button
+                            className="round"
+                            aria-label="이전 기능"
+                            aria-disabled={!current}
+                            onClick={() => move(-1)}
+                        >
+                            ←
+                        </button>
+                        <button
+                            className="round"
+                            aria-label="다음 기능"
+                            aria-disabled={current === count - 1}
+                            onClick={() => move(1)}
+                        >
+                            →
+                        </button>
+                    </div>
+                </div>
+                <div
+                    className="slide-viewport"
+                    onPointerDown={(e) => {
+                        start.current = e.clientX;
+                    }}
+                    onPointerCancel={() => {
+                        start.current = undefined;
+                    }}
+                    onPointerUp={(e) => {
+                        const dx = e.clientX - (start.current ?? e.clientX);
+                        start.current = undefined;
+                        if (Math.abs(dx) > 45) move(dx < 0 ? 1 : -1);
+                    }}
+                >
+                    <div className="track" style={{transform: 'translateX(-' + current * 100 + '%)'}}>
+                        {features.map((f, i) => (
+                            <div
+                                key={f.title}
+                                className={f.media ? 'slide with-media' : 'slide'}
+                                aria-hidden={i !== current}
+                            >
+                                {f.media && <ProjectMedia media={f.media} inactive={i !== current} hideCaption />}
+                                <BulletList items={f.points} />
+                            </div>
+                        ))}
+                    </div>
+                </div>
+                {media && (
+                    <div className="slide-caption">
+                        <span>{media.caption}</span>
+                        <button aria-label="기능 이미지 확대" onClick={() => expand(media)}>
+                            ↗ EXPAND
+                        </button>
                     </div>
                 )}
+                <div className="progress">
+                    <div style={{width: (100 * (current + 1)) / count + '%'}} />
+                </div>
+                <div className="thumbs">
+                    {features.map((f, i) => (
+                        <button
+                            key={f.title}
+                            aria-label={f.title}
+                            aria-pressed={i === current}
+                            onClick={() => setCurrent(i)}
+                        >
+                            {f.media ? (
+                                <picture>
+                                    <img src={f.media.poster ?? f.media.src} alt="" loading="lazy" />
+                                </picture>
+                            ) : (
+                                pad(i + 1)
+                            )}
+                        </button>
+                    ))}
+                </div>
             </div>
-        </article>
+        </Block>
     );
-};
+}
 
-// 소제목이 붙은 보조 묶음 (처리 흐름, 데이터 구조, 만들고 나서)
-export const Block = ({title, className, children}: {title: string; className?: string; children: React.ReactNode}) => (
-    <div className={`pd-block${className ? ` ${className}` : ''}`}>
-        <h3 className="pd-block__title">{title}</h3>
-        {children}
-    </div>
-);
-
-// 요청이나 업무가 흘러가는 순서
-export const FlowSteps = ({steps}: {steps: TitledText[]}) => (
-    <ol className="pd-flow">
-        {steps.map((step) => (
-            <li key={step.title}>
-                <strong>{step.title}</strong>
-                <span>{step.text}</span>
-            </li>
-        ))}
-    </ol>
-);
-
-// 분야별 사용 기술 표
-export const StackTable = ({stack}: {stack: ProjectDetail['stack']}) => (
-    <dl className="card pd-stack">
-        {stack.map((group) => (
-            <div key={group.title}>
-                <dt>{group.title}</dt>
-                <dd><TagList items={group.items}/></dd>
-            </div>
-        ))}
-    </dl>
-);
-
-// 페이지 맨 아래 '이전 프로젝트 / 다음 프로젝트' 버튼. 둘 다 없으면 아무것도 그리지 않습니다.
-// 이전·다음 프로젝트 링크. 글 아래 긴 화살표는 CSS(.pd-pager__link::before/::after)가 그립니다.
-export const Pager = ({prev, next}: {prev?: ProjectDetail; next?: ProjectDetail}) => {
+export function Pager({prev, next}: {prev?: ProjectDetail; next?: ProjectDetail}) {
     if (!prev && !next) return null;
     return (
-        <nav className="container pd-pager" aria-label="다른 프로젝트">
-            {prev && (
-                <a href={projectPath(prev.slug)} className="pd-pager__link pd-pager__prev">
-                    <span>이전 프로젝트</span><strong>{prev.name}</strong>
-                </a>
-            )}
-            {next && (
-                <a href={projectPath(next.slug)} className="pd-pager__link pd-pager__next">
-                    <span>다음 프로젝트</span><strong>{next.name}</strong>
-                </a>
-            )}
-        </nav>
+        <Block className="bottom-links">
+            <nav className="neighbors" aria-label="다른 프로젝트">
+                {prev && (
+                    <a href={projectPath(prev.slug)}>
+                        <small>← PREVIOUS PROJECT</small>
+                        {prev.name}
+                    </a>
+                )}
+                {next && (
+                    <a href={projectPath(next.slug)}>
+                        <small>NEXT PROJECT →</small>
+                        {next.name}
+                    </a>
+                )}
+            </nav>
+        </Block>
     );
-};
+}

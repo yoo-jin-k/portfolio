@@ -1,131 +1,169 @@
-// 모든 프로젝트 상세 페이지(/projects/<slug>/)가 함께 쓰는 템플릿입니다.
-// 순서: 첫 화면 → 개요 → 문제와 해결 방향 → 주요 기능 → 기술적 고민 → 사용 기술 → 이전·다음
-// 내용은 src/data/projectDetails/의 프로젝트별 파일에서 고치고, 값이 없는 항목은 화면에서 빠집니다.
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import {profile} from '../../data/profile';
-import {findAdjacentProjects} from '../../data/projectDetails';
+import {findAdjacentProjects, projectDetails} from '../../data/projectDetails';
 import pages from '../../data/projectDetails/pages.json';
-import {ProjectDetail} from '../../data/projectDetails/types';
+import {DetailMedia, ProjectDetail} from '../../data/projectDetails/types';
 import SiteHeader from '../shared/SiteHeader';
-import {ExternalLink, Section} from '../shared/ui';
+import {ExternalLink} from '../shared/ui';
 import useScrollToHash from '../shared/useScrollToHash';
-import {Block, Decision, Facts, Feature, featureLayout, FlowSteps, Pager, StackTable, WhyColumn} from './DetailBlocks';
+import {Block, Carousel, Decisions, Facts, Issues, Lightbox, pad, Pager, Tokens} from './DetailBlocks';
 import ProjectMedia from './ProjectMedia';
 import '../../styles/project-detail.css';
 
-const home = `${process.env.PUBLIC_URL}/`;
-
-// 상단 바 메뉴: 페이지 안의 섹션으로 이동합니다.
-const sectionLinks = [
-    {href: '#overview', label: '개요'},
-    {href: '#features', label: '기능'},
-    {href: '#engineering', label: '구현'},
-    {href: '#tech', label: '기술'},
-];
-
-// 첫 화면: 이름·소개·링크 버튼과 대표 이미지, 그 아래 요약표
-const DetailHero = ({project}: {project: ProjectDetail}) => (
-    <section className="pd-hero" id="top">
-        <div className={`container pd-hero__grid${!project.hero ? ' pd-hero__grid--text' :
-            project.hero.shape === 'phone' ? ' pd-hero__grid--phone' : ''}`}>
-            <div>
-                <p className="pd-hero__label">{project.label}</p>
-                <h1 className="pd-hero__name">{project.name}</h1>
-                <p className="pd-hero__tagline">{project.tagline}</p>
-                <p className="pd-hero__lead">{project.lead}</p>
-                <div className="btn-row">
-                    {/* 첫 번째 링크만 강조 버튼으로 보여 줍니다 */}
-                    {project.links.map((link, i) => (
-                        <ExternalLink key={link.url} href={link.url} className={`btn${i === 0 ? ' btn--primary' : ''}`}>
-                            {link.label}
-                        </ExternalLink>
-                    ))}
-                </div>
-            </div>
-            {/* 첫 화면 이미지는 바로 보여야 하므로 지연 로딩하지 않습니다 */}
-            {project.hero && <ProjectMedia media={project.hero} eager/>}
-        </div>
-        <div className="container"><Facts items={project.facts} className="pd-facts"/></div>
-    </section>
-);
-
-const ProjectDetailPage = ({project}: {project: ProjectDetail}) => {
-    const {prev, next} = findAdjacentProjects(project.slug);
-
-    // 메인에서 '/projects/movrit/#tech'처럼 섹션 주소로 들어와도 해당 위치로 이동합니다.
+const home = process.env.PUBLIC_URL + '/';
+const back = home + '#projects';
+export default function ProjectDetailPage({project: p}: {project: ProjectDetail}) {
+    const [zoom, setZoom] = useState<DetailMedia>();
+    const count = pad(projectDetails.findIndex((d) => d.slug === p.slug) + 1) + ' / ' + pad(projectDetails.length);
+    const links = [
+        {href: '#overview', label: '개요'},
+        {href: '#features', label: '기능'},
+        {href: '#engineering', label: '구현'},
+        {href: '#tech', label: '기술'},
+    ];
     useScrollToHash();
-
-    // 브라우저 탭 제목. 배포용 HTML(pages.json)과 같은 제목을 씁니다.
     useEffect(() => {
-        const page = pages.find((p) => p.slug === project.slug);
-        document.title = `${page?.title ?? project.name} | ${profile.name} 포트폴리오`;
-    }, [project]);
-
+        const page = pages.find((item) => item.slug === p.slug);
+        document.title = (page?.title ?? p.name) + ' | ' + profile.name + ' 포트폴리오';
+    }, [p]);
+    const {metrics, flow, diagram} = p;
     return (
         <>
             <SiteHeader
                 homeHref={home}
                 navLabel="프로젝트 상세 이동"
-                links={sectionLinks}
-                action={<a href={`${home}#projects`} className="btn btn--sm">프로젝트 목록</a>}
+                links={links.filter((l) => l.href !== '#features' || p.features.length)}
+                action={
+                    <a className="pill" href={back}>
+                        프로젝트 목록
+                    </a>
+                }
             />
-
-            <main className="pd">
-                <DetailHero project={project}/>
-
-                <Section id="overview" label="OVERVIEW" title="프로젝트 개요">
-                    <Facts items={project.status} className="card pd-status"/>
-                </Section>
-
-                <section className="pd-why" aria-label="문제와 해결 방향">
-                    <div className="container pd-why__grid">
-                        <WhyColumn title="풀고 싶었던 문제" items={project.problems}/>
-                        <WhyColumn title="해결 방향" items={project.approaches}/>
+            <main id="detail-view">
+                <Block id="top" className="project-head">
+                    <a className="back-link" href={back}>
+                        ← BACK TO PROJECTS
+                    </a>
+                    <div className="spread">
+                        <div className={p.hero ? 'pd-hero__grid' : 'pd-hero__grid pd-hero__grid--text'}>
+                            <div className="project-number">
+                                PROJECT {count} · {p.label}
+                            </div>
+                            <h1>{p.name}</h1>
+                            <div className="tagline">{p.tagline}</div>
+                            <div className="fact-line">{p.facts.map((item) => item.value).join(' / ')}</div>
+                        </div>
+                        <span className="number-pill">{count}</span>
                     </div>
-                </section>
-
-                <Section id="features" label="FEATURES" title="주요 기능">
-                    <div className={`pd-features pd-features--${featureLayout(project.features)}`}>
-                        {project.features.map((f) => <Feature key={f.title} feature={f}/>)}
+                    <div className="project-hero">
+                        {p.hero ? (
+                            <ProjectMedia media={p.hero} eager />
+                        ) : (
+                            <span className="initials">
+                                {p.slug === 'banjang' ? 'BJ' : p.slug === 'formcheck' ? 'FC' : p.name}
+                            </span>
+                        )}
                     </div>
-                </Section>
-
-                <Section id="engineering" label="ENGINEERING" title={project.decisionsTitle ?? '기술적으로 고민한 점'}>
-                    {project.metrics && (
-                        <div className="pd-metrics">
-                            <Facts items={project.metrics.items} className="pd-metrics__list"/>
-                            <p>{project.metrics.note}</p>
+                </Block>
+                <Block id="overview">
+                    <div className="pair">
+                        <div>
+                            <div className="label">프로젝트 개요</div>
+                            <h2>{p.name}</h2>
+                            <p>{p.lead}</p>
+                            {!!p.facts.length && <Facts items={p.facts} />}
+                        </div>
+                        <div>
+                            <div className="label">프로젝트 목표</div>
+                            <h2>“{p.tagline}”</h2>
+                            {p.problems[0] && <p>{p.problems[0].text}</p>}
+                            {p.stack[0] && (
+                                <>
+                                    <div className="mini">키워드</div>
+                                    <Tokens items={p.stack[0].items} />
+                                </>
+                            )}
+                            {!!p.links.length && (
+                                <div className="tokens">
+                                    {p.links.map((l) => (
+                                        <ExternalLink key={l.url} href={l.url}>
+                                            {l.label}
+                                        </ExternalLink>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                    {!!p.status.length && (
+                        <div className="project-status">
+                            <h3 className="mini">진행 상황</h3>
+                            <Facts items={p.status} status />
                         </div>
                     )}
-                    <div className="card">
-                        {project.decisions.map((d) => <Decision key={d.title} decision={d}/>)}
+                </Block>
+                <Issues project={p} />
+                <Carousel features={p.features} expand={setZoom} />
+                <div id="engineering">
+                    {metrics && (
+                        <Block label="규모와 검증">
+                            <div className="stat-grid">
+                                {metrics.items.map((item) => (
+                                    <div className="stat" key={item.label}>
+                                        <strong>{item.value}</strong>
+                                        <span>{item.label}</span>
+                                    </div>
+                                ))}
+                            </div>
+                            <div className="metric-note">{metrics.note}</div>
+                        </Block>
+                    )}
+                    <Decisions items={p.decisions} title={p.decisionsTitle} />
+                    <Decisions items={p.decisions} trouble />
+                </div>
+                {flow && (
+                    <Block label="처리 흐름">
+                        <h2>{flow.title}</h2>
+                        <div className="steps">
+                            {flow.steps.map((step, i) => (
+                                <div className="panel step" key={step.title}>
+                                    <span className="serial">{pad(i + 1)}</span>
+                                    <b>{step.title}</b>
+                                    <p>{step.text}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </Block>
+                )}
+                {diagram && (
+                    <Block label="구조도">
+                        <div className="diagram">
+                            <button aria-label="구조도 확대" onClick={() => setZoom(diagram)} />
+                            <ProjectMedia media={diagram} />
+                        </div>
+                        <div className="tokens">
+                            <ExternalLink href={diagram.src}>ERD 크게 보기</ExternalLink>
+                        </div>
+                    </Block>
+                )}
+                <Block id="tech" label="기술 스택">
+                    <div className="stack-grid">
+                        {p.stack.map((g) => (
+                            <div className="panel" key={g.title}>
+                                <h3>{g.title}</h3>
+                                <Tokens items={g.items} />
+                            </div>
+                        ))}
                     </div>
-                    {project.flow && (
-                        <Block title={project.flow.title}>
-                            <FlowSteps steps={project.flow.steps}/>
-                        </Block>
+                    {p.learned && (
+                        <div className="learned">
+                            <div className="label">배운 점</div>
+                            <p>{p.learned}</p>
+                        </div>
                     )}
-                    {project.diagram && (
-                        <Block title="데이터 구조" className="pd-diagram">
-                            <ProjectMedia media={project.diagram}/>
-                            <ExternalLink href={project.diagram.src} className="text-link">ERD 크게 보기</ExternalLink>
-                        </Block>
-                    )}
-                </Section>
-
-                <Section id="tech" label="TECH STACK" title="사용 기술">
-                    <StackTable stack={project.stack}/>
-                    {project.learned && (
-                        <Block title="만들고 나서">
-                            <p className="pd-learned">{project.learned}</p>
-                        </Block>
-                    )}
-                </Section>
-
-                <Pager prev={prev} next={next}/>
+                </Block>
+                <Pager {...findAdjacentProjects(p.slug)} />
             </main>
+            {zoom && <Lightbox media={zoom} close={() => setZoom(undefined)} />}
         </>
     );
-};
-
-export default ProjectDetailPage;
+}

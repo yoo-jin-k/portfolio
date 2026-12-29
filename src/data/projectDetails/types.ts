@@ -22,6 +22,7 @@ export type DetailFeature = {
 };
 
 export type DetailDecision = {
+    kind?: 'design' | 'trouble';
     title: string;
     problem: string;
     solution: string;
